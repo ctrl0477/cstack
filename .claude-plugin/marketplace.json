@@ -1,0 +1,14 @@
+{
+  "name": "cstack",
+  "description": "cstack, a Claude Code skill stack.",
+  "owner": {
+    "name": "ctrl0477"
+  },
+  "plugins": [
+    {
+      "name": "cstack",
+      "source": "./",
+      "description": "A streamlined hard fork of pstack for Claude Code: one /c-stack workflow from the ask to a verified, shipped change."
+    }
+  ]
+}

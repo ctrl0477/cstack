@@ -2,6 +2,17 @@
 
 ## Install
 
+As a Claude Code plugin, which updates through `/plugin`:
+
+```
+/plugin marketplace add ctrl0477/cstack
+/plugin install cstack@cstack
+```
+
+Claude Code prefixes plugin skills, so the workflow is `/cstack:c-stack`.
+
+Or symlink the skills, which keeps bare names such as `/c-stack`, and update with `git pull`:
+
 ```sh
 git clone https://github.com/ctrl0477/cstack ~/.cstack && mkdir -p ~/.claude/skills && ln -s ~/.cstack/skills/*/ ~/.claude/skills/
 ```
