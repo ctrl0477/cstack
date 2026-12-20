@@ -10,8 +10,8 @@ Settle the shape of a change before writing its logic.
 ## Steps
 
 1. **Trace.** Read every system the change touches. Ask what you would build if the new requirement had been there from the start, not how to bolt it on.
-2. **Sketch two shapes.** For each, give the core types, function signatures and module boundaries, and trace the dominant access paths through them.
-3. **Pick** the shape that best meets the rules below, and say why the other lost.
+2. **Sketch** the core types, function signatures and module boundaries, and trace the dominant access paths through them. When more than one shape fits, sketch each.
+3. **Pick** the shape that best meets the rules below. If you sketched several, say why the others lost.
 4. **Hold the shape** while code fills in. Redesign instead of patching when workarounds repeat, and carry the change through every reference: types, docs and examples.
 
 ## Rules

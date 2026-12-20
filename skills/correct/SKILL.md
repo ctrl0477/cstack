@@ -1,6 +1,6 @@
 ---
 name: correct
-description: Find the mistakes agents keep repeating in this repo and make each one impossible, preferring architecture, then types, then lints, then tests, and docs last. Use in the report step each time the user corrects a repeated mistake, or when the user asks to correct the repo.
+description: Find the mistakes agents keep repeating in this repo and make each one impossible, preferring architecture, then types, then lints, then tests, and docs last. Use when the user says agents keep making a mistake, or asks to correct the repo. A single bug report is not a repeat.
 ---
 
 # Correct
@@ -17,7 +17,7 @@ Assume every contributor is an agent that sees only the files it opened, copies 
    2. **Types, then lints.** Make the bad state impossible to write. If bad code still compiles, add a lint or CI check whose error names the file, type or function to use instead. If the pattern is already common, fail only when a change adds more.
    3. **Tests of behavior.** Fix or delete any test that passes when its behavior breaks, or fails when only internals change.
    4. **Docs or agent rules.** Use them last and only for judgment calls, since nothing fails when an agent skips them. Make such a rule prominent and give an example of the mistake.
-3. **Fix and prove.** Fix the most frequent classes now, one commit each. Prove each new check fails on a real past mistake. Run the same command locally and in CI. Put any exception on the offending line with a reason, an expiry date and a human's approval.
+3. **Fix and prove.** Fix the most frequent classes now, one commit each. Prove each new check fails on a real past mistake. Run the same command locally and in CI. Put any exception on the offending line with a reason.
 4. **Keep the rule table** in `CLAUDE.md`, pairing each rule with what enforces it. When the user corrects you, fix the mistake and add the rule. If the rule was already there and nothing enforces it, fix it at a higher level in the same change. Drop a rule once its mistake can't happen.
 
 ## Report
