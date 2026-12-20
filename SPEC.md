@@ -35,7 +35,7 @@ Open questions (guesses until confirmed):
 
 ## pstack map
 
-Each pstack piece, with its purpose and what cstack does with it. Verdicts: **keep** (port with light edits), **rework** (same job, redesigned for Claude Code or merged), **drop**. Step is the `c-mode` step a kept skill serves; – means the user invokes it outside the workflow. _(guess)_ marks a call made without your input.
+Each pstack piece, with its purpose and what cstack does with it. Verdicts: **keep** (port with light edits), **rework** (same job, redesigned for Claude Code or merged), **drop**. Step is the `c-mode` step a kept skill serves. `c-mode` can drive every kept skill, and the user can also invoke each one directly. _(guess)_ marks a call made without your input.
 
 ### Skills
 
@@ -46,9 +46,9 @@ Each pstack piece, with its purpose and what cstack does with it. Verdicts: **ke
 | `setup-pstack` | drop | | Writes a per-role model config. | Claude only. |
 | `automate-me` | drop | | Drafts a personal `-mode` router skill from transcripts. | _(guess)_ |
 | `figure-it-out` | drop | | Designs a playbook when none fits. | `c-mode` has no playbooks to fall outside. _(guess)_ |
-| `in-your-own-words` | keep | – | Plays back the user's goal and problem before work starts. | |
-| `sharpen` | keep | – | Rewrites a prompt to be deeper, not bigger. | |
-| `reframe` | keep | – | Gives the expert words for what the user is building and rewrites their description. | _(guess)_ |
+| `in-your-own-words` | keep | understand | Plays back the user's goal and problem before work starts. | |
+| `sharpen` | keep | understand | Rewrites a prompt to be deeper, not bigger. | _(guess)_ |
+| `reframe` | keep | understand | Gives the expert words for what the user is building and rewrites their description. | _(guess)_ |
 | `how` | keep | understand | Explains how a subsystem works and where code belongs. | |
 | `why` | keep | understand | Explains why code is the way it is, from commits and PRs. | |
 | `teach` | drop | | Weaves `how` and `why` into one explanation. | A composition the user can ask for. _(guess)_ |
@@ -69,12 +69,12 @@ Each pstack piece, with its purpose and what cstack does with it. Verdicts: **ke
 | `no-comments` | rework | ship | Strips comments before review. | Runs Comment Sicko's review inline, without an agent. `/simplify` doesn't target comments. _(guess)_ |
 | `technical-writing` | keep | ship | Standard for docs, PR descriptions and commit messages. | |
 | `unslop` | keep | report | Cuts AI tells from writing. | |
-| `ketchup` | keep | – | Catches the user up on this chat and lists what waits on them. | `/recap` gives one line without the open decisions. _(guess)_ |
+| `ketchup` | keep | report | Catches the user up on this chat and lists what waits on them. | `/recap` gives one line without the open decisions. _(guess)_ |
 | `ketchup-video` | drop | | `ketchup` as a subtitled slide video. | |
 | `bro` | drop | | Restates the last message in plain words. | `unslop` covers it. _(guess)_ |
-| `reflect` | rework | – | Turns a finished task's lessons into skill edits. | Targets `.claude/skills/`. |
-| `correct` | keep | – | Makes repeated agent mistakes impossible, enforcement before docs. | |
-| `no-prose` | keep | – | Replaces agent-facing prose with code, types, lints and tests; prunes the rest. | Could merge with `correct`. _(guess)_ |
+| `reflect` | rework | report | Turns a finished task's lessons into skill edits. | Targets `.claude/skills/`. _(guess)_ |
+| `correct` | keep | report | Makes repeated agent mistakes impossible, enforcement before docs. | _(guess)_ |
+| `no-prose` | keep | ship | Replaces agent-facing prose with code, types, lints and tests; prunes the rest. | Could merge with `correct`. _(guess)_ |
 | `typescript-best-practices` | drop | | TypeScript syntax rules. | Language-specific. |
 | `make-bot-ui` | drop | | Builds a page that wakes a Grok Bot over a webhook. | Cursor-specific. |
 
