@@ -10,6 +10,7 @@ cstack is a streamlined hard fork of Cursor's [pstack](https://github.com/cursor
 - **Plugin and symlink installs.** The repository is both a Claude Code plugin and its own marketplace (`.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` at the root). The manifest sets no `version`, so each push to `main` reaches plugin users. Claude Code prefixes plugin skills with the plugin name (`/cstack:c-stack`), so the README also keeps the symlink install into `~/.claude/skills/`, which keeps bare names (`/c-stack`).
 - **No hooks.** Hooks run in every session whether or not the user started `c-stack`, so cstack ships none. Its behavior comes only from skills the user or `c-stack` invokes.
 - **Native names.** Skills use Claude Code tools and paths (`TodoWrite`, `~/.claude/`, `.claude/skills/`), so pstack's Claude Code adapter goes.
+- **pstack notice.** `LICENSE-pstack` at the root keeps pstack's MIT notice for every skill ported from it, and the README's License section points to it. Skills keep no per-file copy. _(guess)_
 - **Defer to built-ins.** cstack is for Claude Code only. Where Claude Code ships the job, cstack drops its copy and never reuses the built-in's name: `/code-review`, `/security-review`, `/simplify`, `/batch`, `/run`, `/verify`, `/ship`, `/steward`, `/goal`, `/loop`, `/plan`, `/recap`, `/resume`.
 
 ## Skills
@@ -34,6 +35,16 @@ Dropped from pstack:
 - Subagent delegation, model and effort routing per role, `worker.md`, and the `poteto-agent` wrapper.
 - Cursor-only tools (bugbot, `cursor-team-kit` skills).
 
+### Ported skills
+
+Every **keep** and **rework** row in the skills map below is a skill under `skills/<name>/`, ported with these changes:
+
+- **Invocation.** No `disable-model-invocation`, so `c-stack` and the user can both invoke it. The description says when to use it and names the step it serves.
+- **Native.** Claude Code paths and tools (`~/.claude/projects/` transcripts, `.claude/skills/`, `CLAUDE.md`), "user" for pstack's "operator", and no Cursor names.
+- **In session.** Work pstack hands to a subagent, an arena or another vendor's model happens in the session, or goes when it can't.
+- **Self-contained.** A reference to a dropped skill, playbook or principle is replaced by the rule it stood for, stated once, or removed. A skill may still hand a job to a kept skill by name (`unslop` for wording).
+- **Trimmed.** Lines the agent already follows unprompted go.
+
 ## pstack map
 
 Each pstack piece, with its purpose and what cstack does with it. Verdicts: **keep** (port with light edits), **rework** (same job, redesigned for Claude Code or merged), **drop**. Step is the `c-stack` step a kept skill serves. `c-stack` can drive every kept skill, and the user can also invoke each one directly. _(guess)_ marks a call made without your input.
@@ -50,18 +61,18 @@ Each pstack piece, with its purpose and what cstack does with it. Verdicts: **ke
 | `in-your-own-words` | keep | understand | Plays back the user's goal and problem before work starts. | |
 | `sharpen` | keep | understand | Rewrites a prompt to be deeper, not bigger. | _(guess)_ |
 | `reframe` | keep | understand | Gives the expert words for what the user is building and rewrites their description. | _(guess)_ |
-| `how` | keep | understand | Explains how a subsystem works and where code belongs. | |
+| `how` | rework | understand | Explains how a subsystem works and where code belongs. | Explores in the session instead of one read-only subagent. |
 | `why` | keep | understand | Explains why code is the way it is, from commits and PRs. | |
 | `teach` | drop | | Weaves `how` and `why` into one explanation. | A composition the user can ask for. _(guess)_ |
 | `recall` | rework | understand | Rebuilds recent context from chat history and the record. | Reads Claude Code transcripts across sessions; absorbs session pickup. `/resume` reopens one session but doesn't rebuild a topic. _(guess)_ |
-| `architect` | keep | plan | Settles types, signatures and module shape before code. | |
+| `architect` | keep | plan | Settles types, signatures and module shape before code. | Holds the design principles (see Principles). The arena handoff goes. |
 | `arena` | drop | | Runs N attempts at one task, then grafts the best parts into one. | Needs subagents. |
 | `swarm` | drop | | Fans out N workers over slices and returns one report. | `/batch`. |
-| `tdd` | keep | build | Writes the failing test first when a cheap local test exists. | |
-| `show-me-your-work` | keep | build | Keeps a decision log for unattended work. | |
-| `blast-radius` | keep | verify | Finds what a change could break and proves the safety claim by running code. | |
+| `tdd` | keep | build | Writes the failing test first when a cheap local test exists. | Holds test-behavior-not-implementation. |
+| `show-me-your-work` | keep | build | Keeps a decision log for unattended work. | Keeps `log.sh` and the transcript audit. The cross-vendor review subagent goes. |
+| `blast-radius` | keep | verify | Finds what a change could break and proves the safety claim by running code. | The arena step goes. |
 | `interrogate` | drop | | Adversaries try to break a change; only findings a run proves survive. | `/code-review` and `/security-review`. |
-| `benchmark-checklist` | keep | verify | Vets a measured number before it is reported or acted on. | |
+| `benchmark-checklist` | keep | verify | Vets a measured number before it is reported or acted on. | Holds explain-the-number, including eval results. Playbook links become a baseline rule. |
 | `create-verification-skill` | drop | | Generates a project skill that drives the app like a user. | `/run-skill-generator`, `/run` and `/verify`. |
 | `maintain-verification-skill` | drop | | Brings that skill back in line with the app. | Same. |
 | `create-formal-verification-skill` | drop | | Generates a skill that formally verifies one property. | Niche. |
@@ -69,23 +80,34 @@ Each pstack piece, with its purpose and what cstack does with it. Verdicts: **ke
 | `statechart` | drop | | Checks a TLA+ or Lean proof and draws it as Mermaid. | Niche. |
 | `no-comments` | rework | ship | Strips comments before review. | Runs Comment Sicko's review inline, without an agent. `/simplify` doesn't target comments. _(guess)_ |
 | `technical-writing` | keep | ship | Standard for docs, PR descriptions and commit messages. | |
-| `unslop` | keep | report | Cuts AI tells from writing. | |
-| `ketchup` | keep | report | Catches the user up on this chat and lists what waits on them. | `/recap` gives one line without the open decisions. _(guess)_ |
+| `unslop` | keep | report | Cuts AI tells from writing. | Rules renumbered without gaps, since no cstack skill cites them by number. _(guess)_ |
+| `ketchup` | keep | report | Catches the user up on this chat and lists what waits on them. | `/recap` gives one line without the open decisions. States `bro`'s plain voice inline; charts become Mermaid. _(guess)_ |
 | `ketchup-video` | drop | | `ketchup` as a subtitled slide video. | |
 | `bro` | drop | | Restates the last message in plain words. | `unslop` covers it. _(guess)_ |
 | `reflect` | rework | report | Turns a finished task's lessons into skill edits. | Targets `.claude/skills/`. _(guess)_ |
-| `correct` | keep | report | Makes repeated agent mistakes impossible, enforcement before docs. | _(guess)_ |
-| `no-prose` | keep | ship | Replaces agent-facing prose with code, types, lints and tests; prunes the rest. | Could merge with `correct`. _(guess)_ |
+| `correct` | keep | report | Makes repeated agent mistakes impossible, enforcement before docs. | Holds encode-lessons-in-structure. The rule table lives in `CLAUDE.md`. _(guess)_ |
+| `no-prose` | rework | ship | Replaces agent-facing prose with code, types, lints and tests; prunes the rest. | The blinded ablation eval goes, since it needs isolated agent runs; survivors are pruned by a stated test instead. Could merge with `correct`. _(guess)_ |
 | `typescript-best-practices` | drop | | TypeScript syntax rules. | Language-specific. |
 | `make-bot-ui` | drop | | Builds a page that wakes a Grok Bot over a webhook. | Cursor-specific. |
 
 ### Principles
 
-pstack ships 24 `principle-*` skills, one rule each, indexed by `poteto-mode`. The pstack README lists every rule.
+pstack ships 24 `principle-*` skills, one rule each, indexed by `poteto-mode`. cstack has no principle skills: each kept rule is stated once, as an action, in the skill named in the Note.
 
 | pstack | Verdict | Purpose | Note |
 | --- | --- | --- | --- |
-| The other 22 | rework | One engineering rule each (deletion bias, root causes, prove it works, and so on). | Each rule is stated once, as an action, in the skill that applies it; no standalone principle skills. |
+| `subtract-before-you-add`, `laziness-protocol` | rework | Delete first; make the smallest change. | `c-stack` build. |
+| `prove-it-works` | rework | Check the real artifact, not a proxy. | `c-stack` verify. |
+| `attack-the-premise` | rework | Test the shared premise after two failed fixes. | `c-stack` verify. |
+| `fix-root-causes` | rework | Fix where the system first went wrong, and every instance of the fault. | `c-stack` build, bug branch. |
+| `exhaust-the-design-space` | rework | Prototype competing options before committing. | `c-stack` plan. |
+| `sequence-verifiable-units` | rework | Small units, each checked before the next. | `c-stack` ship. |
+| `build-the-lever` | rework | Script non-trivial edits and checks instead of doing them by hand. | `c-stack` build. |
+| `outcome-oriented-execution` | rework | Converge on the end state without throwaway compatibility code. | `c-stack` build, refactor branch. |
+| `foundational-thinking`, `model-the-domain`, `type-system-discipline`, `boundary-discipline`, `minimize-reader-load`, `separate-before-serializing-shared-state`, `make-operations-idempotent`, `redesign-from-first-principles`, `migrate-callers-then-delete-legacy-apis`, `experience-first` | rework | Design rules for data shape, types, boundaries, state and APIs. | `architect`. |
+| `test-behavior-not-implementation` | rework | Tests assert what users of the code observe. | `tdd`. |
+| `explain-the-number` | rework | Find the limiter before trusting a number. | `benchmark-checklist`. |
+| `encode-lessons-in-structure` | rework | Enforce a repeated lesson in code, not text. | `correct`, `no-prose`. |
 | `guard-the-context-window` | drop | Routes bulk work to subagents. | No subagents. |
 | `never-block-on-the-human` | drop | Proceed on reversible work without asking. | `c-stack`'s rule to proceed on reversible work and the Aligned conduct rule cover it. |
 
