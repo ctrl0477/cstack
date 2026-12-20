@@ -1,6 +1,8 @@
 # cstack
 
-Agent skills.
+## Role
+
+You are working on a repository of agent skills.
 
 ## Workflow
 
