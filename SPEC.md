@@ -13,6 +13,7 @@ cstack is a streamlined hard fork of Cursor's [pstack](https://github.com/cursor
 - **Native names.** Skills use Claude Code tools, commands and paths (`/verify`, `/ship`, `CLAUDE.md`), so pstack's Claude Code adapter goes.
 - **Pull requests.** A new project ships as one pull request at its MVP. After that, each feature, change or bug fix gets its own pull request. A `c-stack` run on the default branch starts a new branch from its latest commit, and a run already on another branch stays there. Where the repository has a remote, `fix` on its own always starts its branch from the latest default branch (decided). Inside a `c-stack` run, `c-stack`'s branch rule applies instead, so a bug fix never takes the user off a branch they chose.
 - **pstack notice.** `LICENSE-pstack` at the root keeps pstack's MIT notice for every skill ported from it, and the README's License section points to it. Skills keep no per-file copy. _(guess)_
+- **Lean descriptions.** Claude Code loads every model-invocable skill's description into each session, so a description says only what the skill does, when to use it and the step it serves. Detail lives in the body, which loads only when the skill runs.
 - **Defer to built-ins.** cstack is for Claude Code only. Where Claude Code ships the job, cstack drops its copy and never reuses the built-in's name: `/code-review`, `/security-review`, `/simplify`, `/batch`, `/run`, `/verify`, `/ship`, `/steward`, `/goal`, `/loop`, `/plan`, `/recap`, `/resume`.
 
 ## Skills

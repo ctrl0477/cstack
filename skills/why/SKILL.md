@@ -1,6 +1,6 @@
 ---
 name: why
-description: Explain why code works the way it does from the record: design rationale, why an option was picked, regressions, postmortems, or data-backed thresholds. Use in the understand step, or for "why is X like this". For runtime behavior, use how.
+description: Explain why code is the way it is from its history, such as commits and pull requests. Use in the understand step, or for "why is X like this". For how it runs, use how.
 ---
 
 # Why

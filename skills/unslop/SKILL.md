@@ -1,6 +1,6 @@
 ---
 name: unslop
-description: Cut AI tells from writing (filler, hedges, AI vocabulary, dashes, forced threes, chatbot phrases). Use in the ship and report steps on docs, commit messages, pull request text and replies, or when the user asks to unslop something.
+description: Cut AI tells from writing. Use in the ship and report steps on docs, commit messages, pull request text and replies, or when the user asks to unslop something.
 ---
 
 # Unslop

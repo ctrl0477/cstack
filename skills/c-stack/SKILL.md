@@ -1,6 +1,6 @@
 ---
 name: c-stack
-description: Run the whole cstack workflow on a task. A new project goes from a brainstormed plan to a shipped MVP, and a change to an existing project goes straight to verified, shipped work. Type /c-stack with the task.
+description: Run the whole cstack workflow on a task: a new project from brainstormed plan to shipped MVP, or a change straight to verified, shipped work. Type /c-stack with the task.
 disable-model-invocation: true
 ---
 
