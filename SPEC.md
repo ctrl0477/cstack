@@ -45,6 +45,7 @@ Every **keep** and **rework** row in the skills map below is a skill under `skil
 - **In session.** Work pstack hands to a subagent, an arena or another vendor's model happens in the session, or goes when it can't.
 - **Self-contained.** A reference to a dropped skill, playbook or principle is replaced by the rule it stood for, stated once, or removed. A skill may still hand a job to a kept skill by name (`unslop` for wording).
 - **Trimmed.** Lines the agent already follows unprompted go.
+- **Shaped like code.** Each skill states its purpose, then numbered steps, then its report where it has one. A rule two skills share lives in the one that owns it, and the other hands off by name.
 
 ## pstack map
 
@@ -80,8 +81,8 @@ Each pstack piece, with its purpose and what cstack does with it. Verdicts: **ke
 | `maintain-formal-verification-skill` | drop | | Keeps formal verification in line with the code. | Niche. |
 | `statechart` | drop | | Checks a TLA+ or Lean proof and draws it as Mermaid. | Niche. |
 | `no-comments` | drop | | Strips comments before review. | Doesn't serve the workflow: a cleanup pass on every change that the user didn't ask for. `/simplify` covers cleanup. |
-| `technical-writing` | keep | ship | Standard for docs, PR descriptions and commit messages. | |
-| `unslop` | keep | report | Cuts AI tells from writing. | Rules renumbered without gaps, since no cstack skill cites them by number. _(guess)_ |
+| `technical-writing` | keep | ship | Standard for docs, PR descriptions and commit messages. | Keeps only structure and sentence rules `unslop` doesn't own, and hands wording to it. |
+| `unslop` | keep | report | Cuts AI tells from writing. | Owns the wording rules. Renumbered without gaps, since no cstack skill cites them by number. _(guess)_ |
 | `ketchup` | drop | | Catches the user up on this chat and lists what waits on them. | Doesn't serve the workflow: the user merges as work lands, and `c-stack`'s report lists open decisions. |
 | `ketchup-video` | drop | | `ketchup` as a subtitled slide video. | |
 | `bro` | drop | | Restates the last message in plain words. | `unslop` covers it. _(guess)_ |
