@@ -5,13 +5,7 @@ description: Cut AI tells from writing (filler, hedges, AI vocabulary, dashes, f
 
 # Unslop
 
-Remove AI patterns from text while keeping its meaning and tone.
-
-1. Scan the text against the rules below.
-2. Rewrite each hit.
-3. Reread the result once for a rule the rewrite broke.
-
-## Rules
+Edit text to remove AI patterns. Keep its meaning and match the intended tone. These patterns are the usual tells, not a checklist to apply mechanically.
 
 1. No trailing "-ing" phrases that add no fact ("highlighting...", "ensuring...").
 2. No vague attributions ("experts believe"). Name the source or delete.

@@ -45,7 +45,7 @@ Every **keep** and **rework** row in the skills map below is a skill under `skil
 - **In session.** Work pstack hands to a subagent, an arena or another vendor's model happens in the session, or goes when it can't.
 - **Self-contained.** A reference to a dropped skill, playbook or principle is replaced by the rule it stood for, stated once, or removed. A skill may still hand a job to a kept skill by name (`unslop` for wording).
 - **Trimmed.** Lines the agent already follows unprompted go.
-- **Shaped like code.** Each skill states its purpose, then numbered steps, then its report where it has one. A rule two skills share lives in the one that owns it, and the other hands off by name.
+- **Guide, don't dictate.** Each skill opens with its purpose. Use numbered steps only where order matters to the job. A standard or a short skill stays as guidance the agent applies with judgment. A rule two skills share lives in the one that owns it, and the other hands off by name (decided).
 
 ## pstack map
 
