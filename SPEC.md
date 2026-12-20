@@ -5,13 +5,13 @@ cstack is a streamlined hard fork of Cursor's [pstack](https://github.com/cursor
 ## Decisions
 
 - **One user's workflow.** cstack serves one dev flow, and a skill that doesn't help it goes. New project: describe it and its toolkits, brainstorm a plan with the agent, build to an MVP, then report bugs one at a time for fixes. Existing project: describe a change and let the agent make it without discussion (decided).
-- **One workflow.** The `c-stack` skill below replaces pstack's `poteto-mode` router and its playbooks. Each other skill's description names the workflow step it serves.
+- **One workflow.** The `c-stack` skill below replaces pstack's `poteto-mode` router and its playbooks. Each other skill's description names the workflow step it serves, if it serves one (`correct` serves none).
 - **One entry point.** Typing `/c-stack` runs the whole stack, and the agent invokes every other skill itself from there. `c-stack` is the only user-only skill. Every other skill stays invocable by the agent, so `c-stack` can call it, and by the user, so it works by hand.
 - **No subagents.** Skills run in the main session. cstack ships no named agents, spawns no subagents and sets no per-role models. Built-ins it hands off to may use their own, such as `/ship`'s review. _(guess)_
 - **Plugin and symlink installs.** The repository is both a Claude Code plugin and its own marketplace (`.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` at the root). The manifest sets no `version`, so each push to `main` reaches plugin users. Claude Code prefixes plugin skills with the plugin name (`/cstack:c-stack`), so the README also keeps the symlink install into `~/.claude/skills/`, which keeps bare names (`/c-stack`).
 - **No hooks.** Hooks run in every session whether or not the user started `c-stack`, so cstack ships none. Its behavior comes only from skills the user or `c-stack` invokes.
-- **Native names.** Skills use Claude Code tools, commands and paths (`/ship`, `CLAUDE.md`, `.claude/skills/`), so pstack's Claude Code adapter goes.
-- **Pull requests.** A new project ships as one pull request at its MVP. After that, each feature, change or bug fix gets its own pull request. A run on the default branch starts a new branch from its latest commit. A run already on another branch stays there (decided).
+- **Native names.** Skills use Claude Code tools, commands and paths (`/verify`, `/ship`, `CLAUDE.md`), so pstack's Claude Code adapter goes.
+- **Pull requests.** A new project ships as one pull request at its MVP. After that, each feature, change or bug fix gets its own pull request. A `c-stack` run on the default branch starts a new branch from its latest commit, and a run already on another branch stays there. Where the repository has a remote, `fix` always starts its branch from the latest default branch (decided).
 - **pstack notice.** `LICENSE-pstack` at the root keeps pstack's MIT notice for every skill ported from it, and the README's License section points to it. Skills keep no per-file copy. _(guess)_
 - **Defer to built-ins.** cstack is for Claude Code only. Where Claude Code ships the job, cstack drops its copy and never reuses the built-in's name: `/code-review`, `/security-review`, `/simplify`, `/batch`, `/run`, `/verify`, `/ship`, `/steward`, `/goal`, `/loop`, `/plan`, `/recap`, `/resume`.
 
@@ -22,15 +22,14 @@ cstack is a streamlined hard fork of Cursor's [pstack](https://github.com/cursor
 The core workflow, renamed from pstack's `poteto-mode`. It takes a non-trivial engineering task from the user's ask to a verified, reviewable result, and hands each step to whichever other skill fits it.
 
 - **Source.** pstack's `poteto-mode`, its playbooks, and the stage order of its guide (understand, design, build, verify, ship).
-- **Invocation.** Only the user starts it, by typing `/c-stack` (`disable-model-invocation: true`, decided). From there it runs every step to the report without waiting, except that a new project stops once for the user to agree its plan (decided).
-- **Steps.** Understand, plan, build, verify, ship, report (decided). Task types (new project, bug fix, refactor, feature, prototype) are branches inside those steps, not separate playbooks.
-- **Handoffs.** The skill names steps, not other cstack skills. Claude Code already shows the agent every installed skill's description, so each new skill's description names the step it serves (for example "use when verifying a change"), and the workflow picks it up without an edit.
+- **Invocation.** Only the user starts it, by typing `/c-stack` (`disable-model-invocation: true`, decided). From there it runs every step to the report without waiting, except that a new project stops once for the user to agree on its plan (decided).
+- **Steps.** Understand, plan, build, verify, ship, report (decided). Task types (new project, bug fix, refactor, feature, prototype) are cases inside those steps, not separate playbooks.
+- **Handoffs.** The skill names steps, not other cstack skills. Claude Code already shows the agent every installed skill's description, so each new skill's description names the step it serves (for example "Use in the verify step"), and the workflow picks it up without an edit.
 - **Built-ins.** Verify ends with `/verify` and ship hands off to `/ship`. Where the agent can't invoke one (Claude Code may keep some bundled skills user-only), it does that step itself, so the run never stalls. Claude Code already tracks steps as tasks and confirms irreversible actions, so the skill says neither.
-- **New and existing projects.** A new project brainstorms what it is, its toolkits, whether it gets a GitHub repository, and a milestone plan up to an MVP with the user. It inits git, creates the agreed repository, scaffolds with test and run commands first, then loops build and verify once per milestone, committing each, and ships once at the MVP. A change to an existing project runs straight through without discussion on a branch of its own (decided).
-- **Bugs.** A bug branch keeps only the outcome: prove it with a failing check, fix the root cause everywhere. The `fix` skill owns the procedure, so a bug reported in plain words after the MVP gets it without `/c-stack`.
+- **New and existing projects.** A new project brainstorms what it is, its toolkits, whether it gets a GitHub repository, and a milestone plan up to an MVP with the user. It inits git, creates the agreed repository, scaffolds with test and run commands first, then loops build and verify once per milestone, committing each, and ships once at the MVP. A change to an existing project runs straight through without discussion, on the branch rule in Decisions (decided).
+- **Bugs.** The bug case keeps only the outcome: prove it with a failing check, fix the root cause everywhere. The `fix` skill owns the procedure, so a bug reported in plain words after the MVP gets it without `/c-stack`.
 - **Shipping.** Commits always. Invokes `/ship` only where the repository has a remote, so a local project isn't pushed or given a pull request _(guess)_. `/ship` starts a watch that keeps pushing to its branch and limits git, gh and web tools, so a new project runs it once at the MVP, never between milestones.
 - **Report.** Names the skills the run used, so a skipped skill shows.
-- **No subagents.** The skill does all work in the session. It never spawns or delegates to subagents.
 
 Dropped from pstack:
 
@@ -41,14 +40,14 @@ Dropped from pstack:
 
 ### fix
 
-Takes a reported bug to a verified fix on its own pull request: branch, reproduce, root cause, failing check, fix every instance, verify, ship. Model-invocable, so it runs when the user reports a bug in plain words, with or without `/c-stack`. It writes the failing check through `tdd`. Source: pstack's bug fix and runtime forensics playbooks and `fix-root-causes`. The name avoids the built-ins `/bug` and `/debug` (decided: Andrew asked for the reviewer's call).
+Takes a reported bug to a verified fix on its own pull request: branch, reproduce, root cause, failing check, fix every instance, verify, ship. Model-invocable, so it runs when the user reports a bug in plain words, with or without `/c-stack`. It writes the failing check through `tdd`. Source: pstack's bug fix and runtime forensics playbooks and `fix-root-causes`. The name avoids the built-ins `/bug` and `/debug` (decided).
 
 ### Ported skills
 
-Every **keep** and **rework** row in the skills map below is a skill under `skills/<name>/`, ported with these changes:
+Every **keep** and **rework** row in the skills map below, other than `poteto-mode`, is a skill under `skills/<name>/`, ported with these changes:
 
-- **Invocation.** No `disable-model-invocation`, so `c-stack` and the user can both invoke it. The description says when to use it and names the step it serves.
-- **Native.** Claude Code paths and tools (`CLAUDE.md`, `.claude/skills/`), "user" for pstack's "operator", and no Cursor names.
+- **Invocation.** No `disable-model-invocation`, so `c-stack` and the user can both invoke it. The description says when to use it and names the step it serves, if any.
+- **Native.** Claude Code paths and tools (`CLAUDE.md`, `/verify`, `/ship`), "user" for pstack's "operator", and no Cursor names.
 - **In session.** Work pstack hands to a subagent, an arena or another vendor's model happens in the session, or goes when it can't.
 - **Self-contained.** A reference to a dropped skill, playbook or principle is replaced by the rule it stood for, stated once, or removed. A skill may still hand a job to a kept skill by name (`unslop` for wording).
 - **Trimmed.** Lines the agent already follows unprompted go.
@@ -56,7 +55,7 @@ Every **keep** and **rework** row in the skills map below is a skill under `skil
 
 ## pstack map
 
-Each pstack piece, with its purpose and what cstack does with it. Verdicts: **keep** (port with light edits), **rework** (same job, redesigned for Claude Code or merged), **drop**. Step is the `c-stack` step a kept skill serves. `c-stack` can drive every kept skill, and the user can also invoke each one directly. _(guess)_ marks a call made without your input.
+Each pstack piece, with its purpose and what cstack does with it. Verdicts: **keep** (port with light edits), **rework** (same job, redesigned for Claude Code or merged), **drop**. Step is the `c-stack` step a kept skill serves. `c-stack` can drive every kept skill, and the user can also invoke each one directly. _(guess)_ marks a call made without the user's input.
 
 ### Skills
 
