@@ -7,10 +7,11 @@ cstack is a streamlined hard fork of Cursor's [pstack](https://github.com/cursor
 - **One user's workflow.** cstack serves one dev flow, and a skill that doesn't help it goes. New project: describe it and its toolkits, brainstorm a plan with the agent, build to an MVP, then report bugs one at a time for fixes. Existing project: describe a change and let the agent make it without discussion (decided).
 - **One workflow.** The `c-stack` skill below replaces pstack's `poteto-mode` router and its playbooks. Each other skill's description names the workflow step it serves.
 - **One entry point.** Typing `/c-stack` runs the whole stack, and the agent invokes every other skill itself from there. `c-stack` is the only user-only skill. Every other skill stays invocable by the agent, so `c-stack` can call it, and by the user, so it works by hand.
-- **No subagents.** Skills run in the main session. cstack ships no named agents, spawns no subagents and sets no per-role models.
+- **No subagents.** Skills run in the main session. cstack ships no named agents, spawns no subagents and sets no per-role models. Built-ins it hands off to may use their own, such as `/ship`'s review. _(guess)_
 - **Plugin and symlink installs.** The repository is both a Claude Code plugin and its own marketplace (`.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` at the root). The manifest sets no `version`, so each push to `main` reaches plugin users. Claude Code prefixes plugin skills with the plugin name (`/cstack:c-stack`), so the README also keeps the symlink install into `~/.claude/skills/`, which keeps bare names (`/c-stack`).
 - **No hooks.** Hooks run in every session whether or not the user started `c-stack`, so cstack ships none. Its behavior comes only from skills the user or `c-stack` invokes.
-- **Native names.** Skills use Claude Code tools and paths (`TodoWrite`, `~/.claude/`, `.claude/skills/`), so pstack's Claude Code adapter goes.
+- **Native names.** Skills use Claude Code tools, commands and paths (`/ship`, `CLAUDE.md`, `.claude/skills/`), so pstack's Claude Code adapter goes.
+- **Pull requests.** A new project ships as one pull request at its MVP. After that, each feature, change or bug fix gets its own pull request, on a branch from the latest default branch (decided).
 - **pstack notice.** `LICENSE-pstack` at the root keeps pstack's MIT notice for every skill ported from it, and the README's License section points to it. Skills keep no per-file copy. _(guess)_
 - **Defer to built-ins.** cstack is for Claude Code only. Where Claude Code ships the job, cstack drops its copy and never reuses the built-in's name: `/code-review`, `/security-review`, `/simplify`, `/batch`, `/run`, `/verify`, `/ship`, `/steward`, `/goal`, `/loop`, `/plan`, `/recap`, `/resume`.
 
@@ -25,8 +26,10 @@ The core workflow, renamed from pstack's `poteto-mode`. It takes a non-trivial e
 - **Steps.** Understand, plan, build, verify, ship, report (decided). Task types (new project, bug fix, refactor, feature, prototype) are branches inside those steps, not separate playbooks.
 - **Handoffs.** The skill names steps, not other cstack skills. Claude Code already shows the agent every installed skill's description, so each new skill's description names the step it serves (for example "use when verifying a change"), and the workflow picks it up without an edit.
 - **Built-ins.** Verify ends with `/verify` and ship hands off to `/ship`. Where the agent can't invoke one (Claude Code may keep some bundled skills user-only), it does that step itself, so the run never stalls. Claude Code already tracks steps as tasks and confirms irreversible actions, so the skill says neither.
-- **New and existing projects.** A new project brainstorms what it is, its toolkits and a milestone plan up to an MVP with the user, scaffolds with test and run commands first, then loops build, verify and ship once per milestone. A change to an existing project, including each bug the user reports after the MVP, runs straight through without discussion (decided).
-- **Shipping.** Commits always. Invokes `/ship` only where the repository has a remote, so a local project isn't pushed or given a pull request _(guess)_.
+- **New and existing projects.** A new project brainstorms what it is, its toolkits, whether it gets a GitHub repository, and a milestone plan up to an MVP with the user. It inits git, creates the agreed repository, scaffolds with test and run commands first, then loops build and verify once per milestone, committing each, and ships once at the MVP. A change to an existing project runs straight through without discussion on a branch of its own (decided).
+- **Bugs.** A bug branch keeps only the outcome: prove it with a failing check, fix the root cause everywhere. The `fix` skill owns the procedure, so a bug reported in plain words after the MVP gets it without `/c-stack`.
+- **Shipping.** Commits always. Invokes `/ship` only where the repository has a remote, so a local project isn't pushed or given a pull request _(guess)_. `/ship` starts a watch that keeps pushing to its branch and limits git, gh and web tools, so a new project runs it once at the MVP, never between milestones.
+- **Report.** Names the skills the run used, so a skipped skill shows.
 - **No subagents.** The skill does all work in the session. It never spawns or delegates to subagents.
 
 Dropped from pstack:
@@ -35,6 +38,10 @@ Dropped from pstack:
 - The inline index of 24 principles. A principle the steps need is stated once as an action, and the rest are left to the pstack map below.
 - Subagent delegation, model and effort routing per role, `worker.md`, and the `poteto-agent` wrapper.
 - Cursor-only tools (bugbot, `cursor-team-kit` skills).
+
+### fix
+
+Takes a reported bug to a verified fix on its own pull request: branch, reproduce, root cause, failing check, fix every instance, verify, ship. Model-invocable, so it runs when the user reports a bug in plain words, with or without `/c-stack`. It writes the failing check through `tdd`. Source: pstack's bug fix and runtime forensics playbooks and `fix-root-causes`. The name avoids the built-ins `/bug` and `/debug` (decided: Andrew asked for the reviewer's call).
 
 ### Ported skills
 
@@ -67,7 +74,7 @@ Each pstack piece, with its purpose and what cstack does with it. Verdicts: **ke
 | `why` | keep | understand | Explains why code is the way it is, from commits and PRs. | |
 | `teach` | drop | | Weaves `how` and `why` into one explanation. | A composition the user can ask for. _(guess)_ |
 | `recall` | drop | | Rebuilds recent context from chat history and the record. | Doesn't serve the workflow: one user, whose state is in git and the session. `/resume` reopens a session. |
-| `architect` | keep | plan | Settles types, signatures and module shape before code. | Holds the design principles (see Principles). The arena handoff goes. |
+| `architect` | keep | plan | Settles types, signatures and module shape before code. | Holds the design principles (see Principles). The arena handoff goes. Sketches alternatives only when more than one shape fits. |
 | `arena` | drop | | Runs N attempts at one task, then grafts the best parts into one. | Needs subagents. |
 | `swarm` | drop | | Fans out N workers over slices and returns one report. | `/batch`. |
 | `tdd` | keep | build | Writes the failing test first when a cheap local test exists. | Holds test-behavior-not-implementation. |
@@ -82,12 +89,12 @@ Each pstack piece, with its purpose and what cstack does with it. Verdicts: **ke
 | `statechart` | drop | | Checks a TLA+ or Lean proof and draws it as Mermaid. | Niche. |
 | `no-comments` | drop | | Strips comments before review. | Doesn't serve the workflow: a cleanup pass on every change that the user didn't ask for. `/simplify` covers cleanup. |
 | `technical-writing` | keep | ship | Standard for docs, PR descriptions and commit messages. | Keeps only structure and sentence rules `unslop` doesn't own, and hands wording to it. |
-| `unslop` | keep | report | Cuts AI tells from writing. | Owns the wording rules. Renumbered without gaps, since no cstack skill cites them by number. _(guess)_ |
+| `unslop` | keep | ship, report | Cuts AI tells from writing. | Owns the wording rules. Renumbered without gaps, since no cstack skill cites them by number. _(guess)_ |
 | `ketchup` | drop | | Catches the user up on this chat and lists what waits on them. | Doesn't serve the workflow: the user merges as work lands, and `c-stack`'s report lists open decisions. |
 | `ketchup-video` | drop | | `ketchup` as a subtitled slide video. | |
 | `bro` | drop | | Restates the last message in plain words. | `unslop` covers it. _(guess)_ |
 | `reflect` | drop | | Turns a finished task's lessons into skill edits. | Doesn't serve the workflow: it maintains skills, not the project. `correct` handles repeat mistakes. |
-| `correct` | keep | report | Makes repeated agent mistakes impossible, enforcement before docs. | Holds encode-lessons-in-structure. The rule table lives in `CLAUDE.md`. _(guess)_ |
+| `correct` | keep | | Makes repeated agent mistakes impossible, enforcement before docs. | Holds encode-lessons-in-structure. The rule table lives in `CLAUDE.md`. _(guess)_ Runs only when the user names a repeat, so a bug report doesn't start a repo audit. No exception ceremony: one user. |
 | `no-prose` | drop | | Replaces agent-facing prose with code, types, lints and tests; prunes the rest. | Doesn't serve the workflow: it audits agent instructions, not the project. |
 | `typescript-best-practices` | drop | | TypeScript syntax rules. | Language-specific. |
 | `make-bot-ui` | drop | | Builds a page that wakes a Grok Bot over a webhook. | Cursor-specific. |
@@ -101,7 +108,7 @@ pstack ships 24 `principle-*` skills, one rule each, indexed by `poteto-mode`. c
 | `subtract-before-you-add`, `laziness-protocol` | rework | Delete first; make the smallest change. | `c-stack` build. |
 | `prove-it-works` | rework | Check the real artifact, not a proxy. | `c-stack` verify. |
 | `attack-the-premise` | rework | Test the shared premise after two failed fixes. | `c-stack` verify. |
-| `fix-root-causes` | rework | Fix where the system first went wrong, and every instance of the fault. | `c-stack` build, bug branch. |
+| `fix-root-causes` | rework | Fix where the system first went wrong, and every instance of the fault. | `fix`. |
 | `exhaust-the-design-space` | rework | Prototype competing options before committing. | `c-stack` plan. |
 | `sequence-verifiable-units` | rework | Small units, each checked before the next. | `c-stack` ship. |
 | `build-the-lever` | rework | Script non-trivial edits and checks instead of doing them by hand. | `c-stack` build. |
@@ -120,8 +127,8 @@ pstack ships 22 playbooks inside `poteto-mode`.
 | pstack | Verdict | Purpose | Note |
 | --- | --- | --- | --- |
 | investigation | drop | Answers a read-only question. | Not in the workflow. `how` and `why` answer questions by hand. |
-| bug fix | rework | Reproduces, root-causes and fixes a defect. | `c-stack` build step. |
-| runtime forensics | rework | Diagnoses a live symptom from instrumentation. | `c-stack` bug branch. _(guess)_ |
+| bug fix | rework | Reproduces, root-causes and fixes a defect. | `fix`. |
+| runtime forensics | rework | Diagnoses a live symptom from instrumentation. | `fix`. _(guess)_ |
 | feature | rework | Builds behavior from a named data shape. | `c-stack` build step. |
 | refactoring | rework | Behavior-preserving restructure. | `c-stack` build step. |
 | prototype | rework | Settles a design fork cheaply by building it. | `c-stack` plan step. |
@@ -133,7 +140,7 @@ pstack ships 22 playbooks inside `poteto-mode`.
 | trace forensics | drop | Diagnoses a captured profile or trace. | Not in the workflow. |
 | babysit | drop | Drives a PR to merge-ready: conflicts, reviews, CI. | `/steward`. |
 | shipping | drop | Verifies a green stack and lands it bottom-up. | `/ship`. |
-| session pickup | rework | Resumes a prior agent's work. | Into `recall`. |
+| session pickup | drop | Resumes a prior agent's work. | `/resume`. |
 | pause safely | drop | Suspends work so it can resume. | Each run ends in commits, so nothing needs pausing. |
 | visual parity | drop | Pixel-exact UI match. | Needs Cursor's `control-ui`. |
 | authoring a skill | drop | Writes a SKILL.md. | `AGENTS.md`. |

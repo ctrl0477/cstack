@@ -14,7 +14,7 @@ You are working on a repository of agent skills.
 
 Every skill follows these.
 
-- **Like code.** Declare the purpose, then give steps in order.
+- **Like code.** Declare the purpose. Give steps in order only where order matters, and guidance otherwise.
 - **Composable.** One job, reusable across situations, with clean handoffs.
 - **Intuitive.** Write a description that says when to use the skill, so the agent reaches for it whenever it fits and the user can invoke it easily.
 - **Guide.** Shape the workflow without disrupting it; leave the agent its judgment and the user the final say.
