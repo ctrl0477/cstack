@@ -17,10 +17,12 @@ cstack is a streamlined hard fork of Cursor's [pstack](https://github.com/cursor
 The core workflow, renamed from pstack's `poteto-mode`. It takes a non-trivial engineering task from the user's ask to a verified, reviewable result, and hands each step to whichever other skill fits it.
 
 - **Source.** pstack's `poteto-mode`, its playbooks, and the stage order of its guide (understand, design, build, verify, ship).
-- **Invocation.** Only the user starts it, by typing `/c-stack` (`disable-model-invocation: true`, decided). From there it runs every step to the report without waiting between them.
-- **Steps.** Understand, plan, build, verify, ship, report (decided). Task types (investigation, bug fix, refactor, feature, prototype, perf, unattended run) and pausing work to resume later are branches inside those steps, not separate playbooks.
+- **Invocation.** Only the user starts it, by typing `/c-stack` (`disable-model-invocation: true`, decided). From there it runs every step to the report without waiting, except that a new project stops once for the user to agree its plan (decided).
+- **Steps.** Understand, plan, build, verify, ship, report (decided). Task types (new project, investigation, bug fix, refactor, feature, prototype, perf, unattended run) and pausing work to resume later are branches inside those steps, not separate playbooks.
 - **Handoffs.** The skill names steps, not other cstack skills. Claude Code already shows the agent every installed skill's description, so each new skill's description names the step it serves (for example "use when verifying a change"), and the workflow picks it up without an edit.
 - **Built-ins.** Verify ends with `/verify` and ship hands off to `/ship`. Where the agent can't invoke one (Claude Code may keep some bundled skills user-only), it does that step itself, so the run never stalls. Claude Code already tracks steps as tasks and confirms irreversible actions, so the skill says neither.
+- **New and existing projects.** A new project brainstorms what it is, its toolkits and a milestone plan up to an MVP with the user, scaffolds with test and run commands first, then loops build, verify and ship once per milestone. A change to an existing project, including each bug the user reports after the MVP, runs straight through without discussion (decided).
+- **Shipping.** Commits always. Invokes `/ship` only where the repository has a remote, so a local project isn't pushed or given a pull request _(guess)_.
 - **No subagents.** The skill does all work in the session. It never spawns or delegates to subagents.
 
 Dropped from pstack:
