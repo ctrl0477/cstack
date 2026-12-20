@@ -23,7 +23,7 @@ Take the safety fact as far down this list as is cheap, and say where it stopped
 2. **Find the one fact it's safe because of**, such as "this call only drops already-dead cache entries". If that fact holds, most risky cases clear at once. Spend your time here, not on a long list of maybes.
 3. **Look where grep stops.** Read the source of the libraries you call, at the pinned version and with any local patch. Work out when things run: microtasks, teardown, render order. Follow what a symbol search misses: JSON an API returns, a database column, a wire format, another language reading the same bytes, a feature flag, code three hops downstream.
 4. **Rate each risk** by real chance and real cost. Keep the confirmed ones, and list the cleared ones separately. Cite a real `file:line`. A search that finds nothing is still an answer. Never invent a caller or an API.
-5. **Prove the one fact.** Write a script or test that runs the real code, run it, and paste what happened. Keep it outside the repository unless the user wants it kept.
+5. **Prove the one fact.** Write a script or test that runs the real code, run it, and paste what happened.
 
 ## Report
 

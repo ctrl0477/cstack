@@ -11,8 +11,6 @@ Assume every contributor is an agent that sees only the files it opened, copies 
 
 ## Steps
 
-When the user names one repeated mistake, take only that class through the steps below. Sweep the whole repo only when they ask you to correct it.
-
 1. **Find the classes.** Read recent commits, reverts, review comments, `CLAUDE.md` and other agent instruction files, and comments that explain workarounds. Group the mistakes into classes. A class counts once it has happened twice.
 2. **Pick the highest level that works** for each class:
    1. **Architecture.** Apply `architect`'s rules: one owner per piece of state, one supported way per task. Hide internals so the wrong import fails. Replace hand-synced lists with one source of truth. Delete old ways and dead code an agent would copy.

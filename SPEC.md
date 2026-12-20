@@ -9,10 +9,9 @@ cstack is a streamlined hard fork of Cursor's [pstack](https://github.com/cursor
 - **One entry point.** Typing `/c-stack` runs the whole stack, and the agent invokes every other skill itself from there. `c-stack` is the only user-only skill. Every other skill stays invocable by the agent, so `c-stack` can call it, and by the user, so it works by hand.
 - **No subagents.** Skills run in the main session. cstack ships no named agents, spawns no subagents and sets no per-role models. Built-ins it hands off to may use their own, such as `/ship`'s review. _(guess)_
 - **Plugin and symlink installs.** The repository is both a Claude Code plugin and its own marketplace (`.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` at the root). The manifest sets no `version`, so each push to `main` reaches plugin users. Claude Code prefixes plugin skills with the plugin name (`/cstack:c-stack`), so the README also keeps the symlink install into `~/.claude/skills/`, which keeps bare names (`/c-stack`).
-- **No surprises.** cstack complements the user's workflow and adds no behavior they didn't ask for (decided). A skill the agent reaches for on its own stays inside the user's ask: it may read, edit, test and commit as that ask needs, but it branches, pushes, opens a pull request or runs a repository-wide audit only in a `/c-stack` run or when the user asks. Git steps never move the user off a branch they're working on.
 - **No hooks.** Hooks run in every session whether or not the user started `c-stack`, so cstack ships none. Its behavior comes only from skills the user or `c-stack` invokes.
 - **Native names.** Skills use Claude Code tools, commands and paths (`/ship`, `CLAUDE.md`, `.claude/skills/`), so pstack's Claude Code adapter goes.
-- **Pull requests.** In a `/c-stack` run, a new project ships as one pull request at its MVP. After that, each feature, change or bug fix gets its own pull request. A run on the default branch starts a new branch from its latest commit. A run already on another branch stays there (decided).
+- **Pull requests.** A new project ships as one pull request at its MVP. After that, each feature, change or bug fix gets its own pull request. A run on the default branch starts a new branch from its latest commit. A run already on another branch stays there (decided).
 - **pstack notice.** `LICENSE-pstack` at the root keeps pstack's MIT notice for every skill ported from it, and the README's License section points to it. Skills keep no per-file copy. _(guess)_
 - **Defer to built-ins.** cstack is for Claude Code only. Where Claude Code ships the job, cstack drops its copy and never reuses the built-in's name: `/code-review`, `/security-review`, `/simplify`, `/batch`, `/run`, `/verify`, `/ship`, `/steward`, `/goal`, `/loop`, `/plan`, `/recap`, `/resume`.
 
@@ -42,7 +41,7 @@ Dropped from pstack:
 
 ### fix
 
-Takes a reported bug to a verified fix on its own pull request: branch, reproduce, root cause, failing check, fix every instance, verify, ship. Model-invocable, so it runs when the user reports a bug in plain words, with or without `/c-stack`. It branches and ships only in a `/c-stack` run, which includes bug reports later in the same session, or when the user asks. Otherwise it stops at a commit and offers to ship. It writes the failing check through `tdd`. Source: pstack's bug fix and runtime forensics playbooks and `fix-root-causes`. The name avoids the built-ins `/bug` and `/debug` (decided: Andrew asked for the reviewer's call).
+Takes a reported bug to a verified fix on its own pull request: branch, reproduce, root cause, failing check, fix every instance, verify, ship. Model-invocable, so it runs when the user reports a bug in plain words, with or without `/c-stack`. It writes the failing check through `tdd`. Source: pstack's bug fix and runtime forensics playbooks and `fix-root-causes`. The name avoids the built-ins `/bug` and `/debug` (decided: Andrew asked for the reviewer's call).
 
 ### Ported skills
 
@@ -80,7 +79,7 @@ Each pstack piece, with its purpose and what cstack does with it. Verdicts: **ke
 | `swarm` | drop | | Fans out N workers over slices and returns one report. | `/batch`. |
 | `tdd` | keep | build | Writes the failing test first when a cheap local test exists. | Holds test-behavior-not-implementation. |
 | `show-me-your-work` | drop | | Keeps a decision log for unattended work. | Doesn't serve the workflow: the user reviews pull requests, not decision logs. |
-| `blast-radius` | keep | verify | Finds what a change could break and proves the safety claim by running code. | The arena step goes. Proof scripts stay out of the repository unless the user wants them kept. |
+| `blast-radius` | keep | verify | Finds what a change could break and proves the safety claim by running code. | The arena step goes. |
 | `interrogate` | drop | | Adversaries try to break a change; only findings a run proves survive. | `/code-review` and `/security-review`. |
 | `benchmark-checklist` | drop | | Vets a measured number before it is reported or acted on. | Doesn't serve the workflow: no measured-performance work in it. |
 | `create-verification-skill` | drop | | Generates a project skill that drives the app like a user. | `/run-skill-generator`, `/run` and `/verify`. |
@@ -95,7 +94,7 @@ Each pstack piece, with its purpose and what cstack does with it. Verdicts: **ke
 | `ketchup-video` | drop | | `ketchup` as a subtitled slide video. | |
 | `bro` | drop | | Restates the last message in plain words. | `unslop` covers it. _(guess)_ |
 | `reflect` | drop | | Turns a finished task's lessons into skill edits. | Doesn't serve the workflow: it maintains skills, not the project. `correct` handles repeat mistakes. |
-| `correct` | keep | | Makes repeated agent mistakes impossible, enforcement before docs. | Holds encode-lessons-in-structure. The rule table lives in `CLAUDE.md`. _(guess)_ Runs only when the user names a repeat, so a bug report doesn't start a repo audit. A named repeat gets that one class fixed. The repository-wide sweep runs only when the user asks to correct the repo. No exception ceremony: one user. |
+| `correct` | keep | | Makes repeated agent mistakes impossible, enforcement before docs. | Holds encode-lessons-in-structure. The rule table lives in `CLAUDE.md`. _(guess)_ Runs only when the user names a repeat, so a bug report doesn't start a repo audit. No exception ceremony: one user. |
 | `no-prose` | drop | | Replaces agent-facing prose with code, types, lints and tests; prunes the rest. | Doesn't serve the workflow: it audits agent instructions, not the project. |
 | `typescript-best-practices` | drop | | TypeScript syntax rules. | Language-specific. |
 | `make-bot-ui` | drop | | Builds a page that wakes a Grok Bot over a webhook. | Cursor-specific. |
