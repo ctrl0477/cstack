@@ -6,11 +6,11 @@ disable-model-invocation: true
 
 # c-stack
 
-Carry the task through the steps below, in order. At each step, invoke the installed skill whose description fits that step. Stop for the user only to agree a new project's plan; otherwise run to the report without waiting.
+Carry the task through the steps below, in order. At each step, invoke the installed skill whose description fits that step. Stop for the user only to agree a new project's plan. Otherwise run to the report without waiting.
 
 ## Steps
 
-1. **Understand.** Restate the goal, the check that proves it done, and the smallest change that meets it. In an existing project, trace the code and history it touches.
+1. **Understand.** Restate the goal and the check that proves it done. In an existing project, trace the code and history it touches.
 2. **Plan.** Name the data shape before writing logic. Settle a fork that an experiment can answer with a throwaway prototype, then recommend from what you observed.
    - New project: brainstorm with the user what it is, its toolkits, and a plan that splits the work into milestones up to an MVP, each ending in a check. Start building once they agree.
 3. **Build.** Make the smallest change that passes the check, deleting before adding. For non-trivial edits or checks, do the first by hand, then script the rest and rerun the script on the first.

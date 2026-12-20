@@ -5,4 +5,8 @@ description: Explain why code works the way it does from the record: design rati
 
 # Why
 
-Answer from the record, not the code. Read the commits and pull request discussions that introduced the target and each later change, and other sources if the trail is thin. Cite what the authors wrote, mark your own inferences as inferences, and say what the record does not answer.
+Answer "why is X like this?" from the record, not the code.
+
+1. Find the commit that introduced the target and each later change to it (`git log -L`, blame).
+2. Read their pull request discussions and linked issues, and other sources if the trail is thin.
+3. Answer with what the authors wrote, cited. Mark your own inferences as inferences, and say what the record does not answer.
