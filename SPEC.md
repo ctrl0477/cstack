@@ -11,7 +11,7 @@ cstack is a streamlined hard fork of Cursor's [pstack](https://github.com/cursor
 - **Plugin and symlink installs.** The repository is both a Claude Code plugin and its own marketplace (`.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` at the root). The manifest sets no `version`, so each push to `main` reaches plugin users. Claude Code prefixes plugin skills with the plugin name (`/cstack:c-stack`), so the README also keeps the symlink install into `~/.claude/skills/`, which keeps bare names (`/c-stack`).
 - **No hooks.** Hooks run in every session whether or not the user started `c-stack`, so cstack ships none. Its behavior comes only from skills the user or `c-stack` invokes.
 - **Native names.** Skills use Claude Code tools, commands and paths (`/verify`, `/ship`, `CLAUDE.md`), so pstack's Claude Code adapter goes.
-- **Pull requests.** A new project ships as one pull request at its MVP. After that, each feature, change or bug fix gets its own pull request. A `c-stack` run on the default branch starts a new branch from its latest commit, and a run already on another branch stays there. Where the repository has a remote, `fix` always starts its branch from the latest default branch (decided).
+- **Pull requests.** A new project ships as one pull request at its MVP. After that, each feature, change or bug fix gets its own pull request. A `c-stack` run on the default branch starts a new branch from its latest commit, and a run already on another branch stays there. Where the repository has a remote, `fix` on its own always starts its branch from the latest default branch (decided). Inside a `c-stack` run, `c-stack`'s branch rule applies instead, so a bug fix never takes the user off a branch they chose.
 - **pstack notice.** `LICENSE-pstack` at the root keeps pstack's MIT notice for every skill ported from it, and the README's License section points to it. Skills keep no per-file copy. _(guess)_
 - **Defer to built-ins.** cstack is for Claude Code only. Where Claude Code ships the job, cstack drops its copy and never reuses the built-in's name: `/code-review`, `/security-review`, `/simplify`, `/batch`, `/run`, `/verify`, `/ship`, `/steward`, `/goal`, `/loop`, `/plan`, `/recap`, `/resume`.
 
@@ -40,7 +40,7 @@ Dropped from pstack:
 
 ### fix
 
-Takes a reported bug to a verified fix on its own pull request: branch, reproduce, root cause, failing check, fix every instance, verify, ship. Model-invocable, so it runs when the user reports a bug in plain words, with or without `/c-stack`. It writes the failing check through `tdd`. Source: pstack's bug fix and runtime forensics playbooks and `fix-root-causes`. The name avoids the built-ins `/bug` and `/debug` (decided).
+Takes a reported bug to a verified fix on its own pull request: branch, reproduce, root cause, failing check, fix every instance, verify, ship. Model-invocable, so it runs when the user reports a bug in plain words, with or without `/c-stack`. It writes the failing check through `tdd`. When `c-stack` invokes it in the build step, `fix` skips its own branch, verify and ship steps, because `c-stack`'s steps already cover them, so a run never branches, verifies or ships twice. Source: pstack's bug fix and runtime forensics playbooks and `fix-root-causes`. The name avoids the built-ins `/bug` and `/debug` (decided).
 
 ### Ported skills
 
