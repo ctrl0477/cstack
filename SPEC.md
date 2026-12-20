@@ -17,7 +17,7 @@ The core workflow. It takes a non-trivial engineering task from the user's ask t
 
 - **Source.** pstack's `poteto-mode`, its playbooks, and the stage order of its guide (understand, design, build, verify, ship).
 - **Invocation.** The user types `/cstack`, or the agent reaches for it from the description.
-- **Steps.** Understand, plan, build, verify, ship, report (decided). Task types (investigation, bug fix, refactor, feature, prototype, unattended run) are branches inside those steps, not separate playbooks.
+- **Steps.** Understand, plan, build, verify, ship, report (decided). Task types (investigation, bug fix, refactor, feature, prototype, perf, unattended run), following a PR to merge, and pausing work to resume later are branches inside those steps, not separate playbooks.
 - **Handoffs.** The skill names steps, not other skills. Claude Code already shows the agent every installed skill's description, so each new skill's description names the step it serves (for example "use when verifying a change"), and the workflow picks it up without an edit.
 - **Autonomy.** Proceeds on reversible work and pauses before irreversible steps. It never overrides the Conduct rules in `AGENTS.md`.
 
@@ -63,9 +63,9 @@ Each pstack piece, with its purpose and what cstack does with it. Verdicts: **ke
 | `benchmark-checklist` | keep | verify | Vets a measured number before it is reported or acted on. | |
 | `create-verification-skill` | rework | verify | Generates a project skill that drives the app like a user. | Writes to `.claude/skills/`. |
 | `maintain-verification-skill` | rework | verify | Brings that skill back in line with the app. | Same. |
-| `create-formal-verification-skill` | drop | | Generates a skill that formally verifies one property. | Niche. _(guess)_ |
-| `maintain-formal-verification-skill` | drop | | Keeps formal verification in line with the code. | Niche. _(guess)_ |
-| `statechart` | drop | | Checks a TLA+ or Lean proof and draws it as Mermaid. | Niche. _(guess)_ |
+| `create-formal-verification-skill` | drop | | Generates a skill that formally verifies one property. | Niche. |
+| `maintain-formal-verification-skill` | drop | | Keeps formal verification in line with the code. | Niche. |
+| `statechart` | drop | | Checks a TLA+ or Lean proof and draws it as Mermaid. | Niche. |
 | `no-comments` | rework | ship | Strips comments before review. | Folds in the Comment Sicko agent. |
 | `technical-writing` | keep | ship | Standard for docs, PR descriptions and commit messages. | |
 | `unslop` | keep | report | Cuts AI tells from writing. | |
@@ -75,7 +75,7 @@ Each pstack piece, with its purpose and what cstack does with it. Verdicts: **ke
 | `reflect` | rework | – | Turns a finished task's lessons into skill edits. | Targets `.claude/skills/`. |
 | `correct` | keep | – | Makes repeated agent mistakes impossible, enforcement before docs. | |
 | `no-prose` | keep | – | Replaces agent-facing prose with code, types, lints and tests; prunes the rest. | Could merge with `correct`. _(guess)_ |
-| `typescript-best-practices` | drop | | TypeScript syntax rules. | Language-specific. _(guess)_ |
+| `typescript-best-practices` | drop | | TypeScript syntax rules. | Language-specific. |
 | `make-bot-ui` | drop | | Builds a page that wakes a Grok Bot over a webhook. | Cursor-specific. |
 
 ### Principles
@@ -84,7 +84,7 @@ pstack ships 24 `principle-*` skills, one rule each, indexed by `poteto-mode`. T
 
 | pstack | Verdict | Purpose | Note |
 | --- | --- | --- | --- |
-| The other 23 | rework | One engineering rule each (deletion bias, root causes, prove it works, and so on). | Each rule is stated once, as an action, in the skill that applies it; no standalone principle skills. _(guess)_ |
+| The other 23 | rework | One engineering rule each (deletion bias, root causes, prove it works, and so on). | Each rule is stated once, as an action, in the skill that applies it; no standalone principle skills. |
 | `never-block-on-the-human` | drop | Proceed on reversible work without asking. | `cstack`'s Autonomy section and the Aligned conduct rule cover it. |
 
 ### Playbooks
@@ -102,13 +102,13 @@ pstack ships 22 playbooks inside `poteto-mode`.
 | autonomous run | rework | Drives a long task to done without stopping. | `cstack` Autonomy section. |
 | multi-phase plan | rework | Plans work across phases or stacked PRs. | `cstack` plan step. _(guess)_ |
 | opening a PR | rework | Opens a PR from small commits with a briefing body. | `cstack` ship step. |
-| perf issue | rework | Improves a measured slowness against a baseline. | New `perf` skill (build step). _(guess)_ |
-| hillclimb | rework | Loops hypotheses to move one metric, one commit per win. | Into `perf`. _(guess)_ |
-| trace forensics | rework | Diagnoses a captured profile or trace. | Into `perf`. _(guess)_ |
-| babysit | rework | Drives a PR to merge-ready: conflicts, reviews, CI. | New `babysit` skill (ship step). |
-| shipping | rework | Verifies a green stack and lands it bottom-up. | Into `babysit`. _(guess)_ |
+| perf issue | rework | Improves a measured slowness against a baseline. | `cstack` build step. |
+| hillclimb | rework | Loops hypotheses to move one metric, one commit per win. | `cstack` build step. |
+| trace forensics | rework | Diagnoses a captured profile or trace. | `cstack` bug branch. |
+| babysit | rework | Drives a PR to merge-ready: conflicts, reviews, CI. | `cstack` ship step. |
+| shipping | rework | Verifies a green stack and lands it bottom-up. | `cstack` ship step. |
 | session pickup | rework | Resumes a prior agent's work. | Into `recall`. |
-| pause safely | rework | Suspends work so it can resume. | New `handoff` skill (report step). _(guess)_ |
+| pause safely | rework | Suspends work so it can resume. | `cstack` report step. |
 | visual parity | drop | Pixel-exact UI match. | Needs Cursor's `control-ui`. |
 | authoring a skill | drop | Writes a SKILL.md. | `AGENTS.md` and skill-creator. |
 | eval | drop | Blinded test of a skill or prompt change. | Skill-creator evals. _(guess)_ |
@@ -127,9 +127,3 @@ pstack ships 22 playbooks inside `poteto-mode`.
 | benny automation | drop | Slack triage and bug-fix automations. | Cursor automations only. |
 | Plugin manifest and harness generator | drop | Packages pstack for Cursor and Claude Code. | cstack packaging is still open. |
 | `cursor-team-kit` references (`deslop`, `control-cli`, `control-ui`) | drop | External skills pstack calls. | `/simplify` replaces `deslop`. |
-
-### Open questions
-
-1. Principles: fold into skills, or keep one `principles` skill?
-2. Scope: keep the language-specific and formal-verification skills?
-3. New skills from playbooks (`perf`, `babysit`, `handoff`): port these, or fold them into `cstack` too?
