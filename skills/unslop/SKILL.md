@@ -1,11 +1,11 @@
 ---
 name: unslop
-description: Cut AI tells from writing (filler, hedges, AI vocabulary, dashes, forced threes, chatbot phrases). Use in the report step on replies, docs, commit messages and pull request text, or when the user asks to unslop something.
+description: Cut AI tells from writing (filler, hedges, AI vocabulary, dashes, forced threes, chatbot phrases). Use in the ship and report steps on docs, commit messages, pull request text and replies, or when the user asks to unslop something.
 ---
 
 # Unslop
 
-Edit text to remove AI patterns. Scan for the patterns below, then rewrite. Keep the meaning and the intended tone.
+Edit text to remove AI patterns. Keep its meaning and match the intended tone. These patterns are the usual tells, not a checklist to apply mechanically.
 
 1. No trailing "-ing" phrases that add no fact ("highlighting...", "ensuring...").
 2. No vague attributions ("experts believe"). Name the source or delete.
@@ -27,11 +27,9 @@ Edit text to remove AI patterns. Scan for the patterns below, then rewrite. Keep
 18. Cut filler. "In order to" becomes "to". Delete "it is important to note that".
 19. One hedge at most: "may".
 20. No generic conclusions. State specific plans or facts.
-21. No abstract metaphor nouns: substrate, wedge, vector, nexus, primitive, harness, surface, scaffolding, paradigm, ratchet, north star, flywheel. Use the concrete word.
-22. Say what it does, not how it feels. Name the mechanism or the number. Cut a sentence that could appear unchanged in another project's docs.
-23. One idea per sentence. Split a sentence the reader has to reread.
-24. Active voice. Name the actor unless it is unknown or doesn't matter.
-25. Cut adverbs or use a stronger verb. Give the number.
-26. Use the plain word: "use", not "utilize" or "leverage".
-27. No metaphor, aphorism, personified code, or figurative verb where a literal phrase exists.
-28. Write whole sentences with their articles and verbs. Spell out arrows and abbreviations.
+21. Say what it does, not how it feels. Name the mechanism or the number instead of an adverb. Cut a sentence that could appear unchanged in another project's docs.
+22. One idea per sentence. Split a sentence the reader has to reread.
+23. Active voice. Name the actor unless it is unknown or doesn't matter.
+24. Use the plain word: "use", not "utilize" or "leverage".
+25. No metaphor, aphorism, idiom, personified code, or figurative verb where a literal phrase exists. Replace abstract metaphor nouns (substrate, wedge, vector, nexus, primitive, harness, surface, scaffolding, paradigm, ratchet, north star, flywheel) with the concrete word.
+26. Write whole sentences with their articles and verbs. Spell out arrows and abbreviations.
