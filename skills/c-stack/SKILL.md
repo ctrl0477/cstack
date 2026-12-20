@@ -14,8 +14,8 @@ Carry the task through the steps below, in order. At each step, invoke the insta
 2. **Plan.** Name the data shape before writing logic. Settle a fork that an experiment can answer with a throwaway prototype, then recommend from what you observed.
    - New project: brainstorm with the user what it is, its toolkits, whether it gets a GitHub repository, and a plan that splits the work into milestones up to an MVP, each ending in a check. Start building once they agree.
 3. **Build.** Make the smallest change that passes the check, deleting before adding. For non-trivial edits or checks, do the first by hand, then script the rest and rerun the script on the first.
-   - New project: init git, create the agreed repository, scaffold with the chosen toolkits, and set up the test and run commands before the first feature.
-   - Existing project with a remote: start a branch from the latest default branch, so the change gets its own pull request.
+   - New project: init git unless the folder is already in a repository, create the agreed repository, scaffold with the chosen toolkits, and set up the test and run commands before the first feature.
+   - Existing project with a remote: if you're on the default branch, start a branch from its latest commit, so the change gets its own pull request. Stay on any other branch.
    - Bug: prove it with a failing check before the fix, and fix the root cause everywhere it occurs.
    - Refactor: pin current behavior before moving structure, and keep the pin passing at every step. Converge on the target shape without throwaway compatibility code.
    - Feature: settle the interface from the caller's side before the internals.

@@ -25,7 +25,7 @@ git clone https://github.com/ctrl0477/cstack ~/.cstack && mkdir -p ~/.claude/ski
 | [`how`](skills/how/SKILL.md) | you want to know how a subsystem works or where new code belongs. |
 | [`why`](skills/why/SKILL.md) | you want to know why code is the way it is, from commits and pull requests. |
 | [`architect`](skills/architect/SKILL.md) | you want types, signatures and module shape settled before code. |
-| [`fix`](skills/fix/SKILL.md) | you report a bug. It finds the root cause, proves the fix with a check and opens its own pull request, with or without `/c-stack`. |
+| [`fix`](skills/fix/SKILL.md) | you report a bug. It finds the root cause and proves the fix with a check. In a `/c-stack` run it also opens the fix's own pull request. Otherwise it stops at a commit. |
 | [`tdd`](skills/tdd/SKILL.md) | you want a failing regression test written before a bug fix. |
 | [`blast-radius`](skills/blast-radius/SKILL.md) | you want to know what a change could break, with the safety claim proven. |
 | [`technical-writing`](skills/technical-writing/SKILL.md) | you're writing docs, a spec, a pull request description or a commit message. |
@@ -41,7 +41,7 @@ Type `/c-stack` with your task. That one command runs the whole stack:
 /c-stack users get two notifications after a retry
 ```
 
-The agent then runs six steps in order. For a new project it brainstorms the plan with you, starts building once you agree, and opens one pull request for the whole MVP. For a change or bug fix it runs straight through without stopping, on its own branch and pull request. After the MVP you can also just describe a bug, and `fix` takes it from there.
+The agent then runs six steps in order. For a new project it brainstorms the plan with you, starts building once you agree, and opens one pull request for the whole MVP. For a change or bug fix it runs straight through without stopping, on its own branch and pull request. After the MVP you can just describe each bug in the same session, and `fix` takes it to its own pull request.
 
 1. **Understand** the goal, the check that proves it done, and the smallest change that meets it.
 2. **Plan** the data shape, settle open forks with throwaway prototypes, and for a new project split the work into milestones up to an MVP.
@@ -50,7 +50,7 @@ The agent then runs six steps in order. For a new project it brainstorms the pla
 5. **Ship** small verified commits, through `/ship` when the repository has a remote. A new project loops back to build each milestone and ships once, at the MVP.
 6. **Report** the outcome with its evidence and any open decisions.
 
-At each step it invokes whichever installed skill fits, so a new skill joins the workflow through its description alone. It hands verifying and shipping to Claude Code's own `/verify` and `/ship`. Every other skill also works on its own when you type it.
+At each step it invokes whichever installed skill fits, so a new skill joins the workflow through its description alone. It hands verifying and shipping to Claude Code's own `/verify` and `/ship`. Every other skill also works on its own when you type it. Outside a `/c-stack` run, no skill branches, pushes or opens a pull request unless you ask.
 
 ## License
 
