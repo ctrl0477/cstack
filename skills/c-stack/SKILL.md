@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # c-stack
 
-Carry the task through the steps below, in order. At each step, invoke the installed skill whose description fits that step. Stop for the user only to agree a new project's plan. Otherwise run to the report without waiting.
+Carry the task through the steps below, in order. At each step, invoke the installed skill whose description fits that step. Stop for the user only to agree on a new project's plan. Otherwise run to the report without waiting.
 
 ## Steps
 
