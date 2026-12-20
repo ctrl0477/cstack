@@ -5,21 +5,22 @@ cstack is a streamlined hard fork of Cursor's [pstack](https://github.com/cursor
 ## Decisions
 
 - **One workflow.** The `c-stack` skill below replaces pstack's `poteto-mode` router and its playbooks. Each other skill's description names the workflow step it serves.
+- **One entry point.** Typing `/c-stack` runs the whole stack, and the agent invokes every other skill itself from there. `c-stack` is the only user-only skill. Every other skill stays invocable by the agent, so `c-stack` can call it, and by the user, so it works by hand.
 - **No subagents.** Skills run in the main session. cstack ships no named agents, spawns no subagents and sets no per-role models.
 - **Native names.** Skills use Claude Code tools and paths (`TodoWrite`, `~/.claude/`, `.claude/skills/`), so pstack's Claude Code adapter goes.
 - **Defer to built-ins.** cstack is for Claude Code only. Where Claude Code ships the job, cstack drops its copy and never reuses the built-in's name: `/code-review`, `/security-review`, `/simplify`, `/batch`, `/run`, `/verify`, `/ship`, `/steward`, `/goal`, `/loop`, `/plan`, `/recap`, `/resume`.
 
 ## Skills
 
-### c-mode
+### c-stack
 
 The core workflow, renamed from pstack's `poteto-mode`. It takes a non-trivial engineering task from the user's ask to a verified, reviewable result, and hands each step to whichever other skill fits it.
 
 - **Source.** pstack's `poteto-mode`, its playbooks, and the stage order of its guide (understand, design, build, verify, ship).
-- **Invocation.** The user types `/c-mode`, or the agent reaches for it from the description.
+- **Invocation.** Only the user starts it, by typing `/c-stack` (`disable-model-invocation: true`, decided). From there it runs every step to the report without waiting between them.
 - **Steps.** Understand, plan, build, verify, ship, report (decided). Task types (investigation, bug fix, refactor, feature, prototype, perf, unattended run) and pausing work to resume later are branches inside those steps, not separate playbooks.
 - **Handoffs.** The skill names steps, not other cstack skills. Claude Code already shows the agent every installed skill's description, so each new skill's description names the step it serves (for example "use when verifying a change"), and the workflow picks it up without an edit.
-- **Built-ins.** Verify ends with `/verify`, ship hands off to `/ship`, and an unattended run sets its check as the `/goal` condition. Claude Code already tracks steps as tasks and confirms irreversible actions, so the skill says neither.
+- **Built-ins.** Verify ends with `/verify` and ship hands off to `/ship`. Where the agent can't invoke one (Claude Code may keep some bundled skills user-only), it does that step itself, so the run never stalls. Claude Code already tracks steps as tasks and confirms irreversible actions, so the skill says neither.
 - **No subagents.** The skill does all work in the session. It never spawns or delegates to subagents.
 
 Dropped from pstack:
@@ -28,10 +29,6 @@ Dropped from pstack:
 - The inline index of 24 principles. A principle the steps need is stated once as an action, and the rest are left to the pstack map below.
 - Subagent delegation, model and effort routing per role, `worker.md`, and the `poteto-agent` wrapper.
 - Cursor-only tools (bugbot, `cursor-team-kit` skills).
-
-Open questions (guesses until confirmed):
-
-- Letting the agent invoke the skill on its own, where pstack's `poteto-mode` runs only when the user types it.
 
 ## pstack map
 
@@ -86,7 +83,7 @@ pstack ships 24 `principle-*` skills, one rule each, indexed by `poteto-mode`. T
 | --- | --- | --- | --- |
 | The other 22 | rework | One engineering rule each (deletion bias, root causes, prove it works, and so on). | Each rule is stated once, as an action, in the skill that applies it; no standalone principle skills. |
 | `guard-the-context-window` | drop | Routes bulk work to subagents. | No subagents. |
-| `never-block-on-the-human` | drop | Proceed on reversible work without asking. | `c-stack`'s Autonomy section and the Aligned conduct rule cover it. |
+| `never-block-on-the-human` | drop | Proceed on reversible work without asking. | `c-stack`'s rule to proceed on reversible work and the Aligned conduct rule cover it. |
 
 ### Playbooks
 
