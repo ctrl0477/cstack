@@ -7,6 +7,8 @@ cstack is a streamlined hard fork of Cursor's [pstack](https://github.com/cursor
 - **One workflow.** The `c-stack` skill below replaces pstack's `poteto-mode` router and its playbooks. Each other skill's description names the workflow step it serves.
 - **One entry point.** Typing `/c-stack` runs the whole stack, and the agent invokes every other skill itself from there. `c-stack` is the only user-only skill. Every other skill stays invocable by the agent, so `c-stack` can call it, and by the user, so it works by hand.
 - **No subagents.** Skills run in the main session. cstack ships no named agents, spawns no subagents and sets no per-role models.
+- **Plugin and symlink installs.** The repository is both a Claude Code plugin and its own marketplace (`.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` at the root). The manifest sets no `version`, so each push to `main` reaches plugin users. Claude Code prefixes plugin skills with the plugin name (`/cstack:c-stack`), so the README also keeps the symlink install into `~/.claude/skills/`, which keeps bare names (`/c-stack`).
+- **No hooks.** Hooks run in every session whether or not the user started `c-stack`, so cstack ships none. Its behavior comes only from skills the user or `c-stack` invokes.
 - **Native names.** Skills use Claude Code tools and paths (`TodoWrite`, `~/.claude/`, `.claude/skills/`), so pstack's Claude Code adapter goes.
 - **Defer to built-ins.** cstack is for Claude Code only. Where Claude Code ships the job, cstack drops its copy and never reuses the built-in's name: `/code-review`, `/security-review`, `/simplify`, `/batch`, `/run`, `/verify`, `/ship`, `/steward`, `/goal`, `/loop`, `/plan`, `/recap`, `/resume`.
 
@@ -125,5 +127,5 @@ pstack ships 22 playbooks inside `poteto-mode`.
 | Claude Code adapter (`docs/harness/`) | drop | Maps Cursor names to Claude Code. | Native names. |
 | Guide (`docs/guide/`) | drop | Walkthrough of a first task. | `README.md` covers it. |
 | benny automation | drop | Slack triage and bug-fix automations. | Cursor automations only. |
-| Plugin manifest and harness generator | drop | Packages pstack for Cursor and Claude Code. | cstack packaging is still open. |
+| Plugin manifest and harness generator | rework | Packages pstack for Cursor and Claude Code. | One Claude Code manifest and marketplace at the repository root, with no generated tree. See Decisions. |
 | `cursor-team-kit` references (`deslop`, `control-cli`, `control-ui`) | drop | External skills pstack calls. | `/simplify` replaces `deslop`. |

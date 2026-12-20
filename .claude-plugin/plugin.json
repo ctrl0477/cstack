@@ -1,0 +1,9 @@
+{
+  "name": "cstack",
+  "description": "A streamlined hard fork of pstack for Claude Code: one /c-stack workflow from the ask to a verified, shipped change.",
+  "author": {
+    "name": "ctrl0477"
+  },
+  "homepage": "https://github.com/ctrl0477/cstack",
+  "repository": "https://github.com/ctrl0477/cstack"
+}
