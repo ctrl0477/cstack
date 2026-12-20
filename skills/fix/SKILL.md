@@ -1,6 +1,6 @@
 ---
 name: fix
-description: Fix a reported bug at its root cause, prove it with a check that failed before, and ship it as its own pull request. Use when the user reports a bug or something broken, with or without /c-stack, and in the build step for a bug.
+description: Fix a reported bug at its root cause, prove it with a check that failed before, and ship it as its own pull request. Use when the user reports a bug or something broken, and in the build step for a bug.
 ---
 
 # Fix

@@ -1,6 +1,6 @@
 ---
 name: technical-writing
-description: Standard for technical writing (Diátaxis structure, Google developer style sentences, STE instruction rules, Global English syntax). Use when writing or reviewing docs, READMEs or specs, and in the ship step for pull request descriptions and commit messages.
+description: Structure and sentence rules for technical writing. Use when writing or reviewing docs, READMEs or specs, and in the ship step for pull request descriptions and commit messages.
 ---
 
 # Technical writing
@@ -11,7 +11,7 @@ Write so a tired engineer understands on the first read. This skill covers struc
 
 One document, one mode. Split and link instead of mixing.
 
-- **Tutorial: learning by doing.** Say what the learner will build. Every step produces a visible result, and you say what they should see.
+- **Tutorial: learning by doing.** Say what the learner will build. Every step produces a visible result that you describe.
 - **How-to: steps to a goal.** Solve the reader's problem. Assume competence. Action only. Name the guide by the task.
 - **Reference: facts for lookup.** Only describe. Be dry, complete, and sure. Mirror the structure of the thing described.
 - **Explanation: understanding and why.** One bounded topic: decisions, history, constraints, alternatives. Opinion belongs here and nowhere else.

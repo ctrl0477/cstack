@@ -1,6 +1,6 @@
 ---
 name: correct
-description: Find the mistakes agents keep repeating in this repo and make each one impossible, preferring architecture, then types, then lints, then tests, and docs last. Use when the user says agents keep making a mistake, or asks to correct the repo. A single bug report is not a repeat.
+description: Make the mistakes agents keep repeating in this repo impossible, enforcing in code before docs. Use when the user says agents keep making a mistake, or asks to correct the repo. Not for a single bug report.
 ---
 
 # Correct

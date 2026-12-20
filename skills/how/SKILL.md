@@ -1,6 +1,6 @@
 ---
 name: how
-description: Explain how a subsystem works, walk through code before changing it, or answer where code belongs (which module owns this, is this the right layer). Use in the understand step, or for "how does X work". For why code is shaped the way it is, use why.
+description: Explain how a subsystem works or where code belongs. Use in the understand step, before changing unfamiliar code, or for "how does X work". For why code is shaped as it is, use why.
 ---
 
 # How
