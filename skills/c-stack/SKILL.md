@@ -1,10 +1,10 @@
 ---
-name: c-mode
-description: Run the whole cstack workflow on a task, from the ask to a verified, shipped change. Type /c-mode with the task.
+name: c-stack
+description: Run the whole cstack workflow on a task, from the ask to a verified, shipped change. Type /c-stack with the task.
 disable-model-invocation: true
 ---
 
-# c-mode
+# c-stack
 
 Carry the task through the steps below, in order, without waiting for the user between them. At each step, invoke the installed skill whose description fits that step.
 

@@ -10,14 +10,14 @@ git clone https://github.com/ctrl0477/cstack ~/.cstack && mkdir -p ~/.claude/ski
 
 | Skill | Use it when |
 | --- | --- |
-| [`c-mode`](skills/c-mode/SKILL.md) | you want the whole workflow run on a task, from the ask to a verified, shipped change. Only runs when you type it. |
+| [`c-stack`](skills/c-stack/SKILL.md) | you want the whole workflow run on a task, from the ask to a verified, shipped change. Only runs when you type it. |
 
 ## Workflow
 
-Type `/c-mode` with your task. That one command runs the whole stack:
+Type `/c-stack` with your task. That one command runs the whole stack:
 
 ```
-/c-mode users get two notifications after a retry. Reproduce it first, then fix it.
+/c-stack users get two notifications after a retry. Reproduce it first, then fix it.
 ```
 
 The agent then runs six steps in order without stopping between them:
