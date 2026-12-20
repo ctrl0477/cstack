@@ -83,7 +83,7 @@ pstack ships 24 `principle-*` skills, one rule each, indexed by `poteto-mode`. T
 | --- | --- | --- | --- |
 | The other 22 | rework | One engineering rule each (deletion bias, root causes, prove it works, and so on). | Each rule is stated once, as an action, in the skill that applies it; no standalone principle skills. |
 | `guard-the-context-window` | drop | Routes bulk work to subagents. | No subagents. |
-| `never-block-on-the-human` | drop | Proceed on reversible work without asking. | `c-stack`'s Autonomy section and the Aligned conduct rule cover it. |
+| `never-block-on-the-human` | drop | Proceed on reversible work without asking. | `c-stack`'s rule to proceed on reversible work and the Aligned conduct rule cover it. |
 
 ### Playbooks
 
