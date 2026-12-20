@@ -7,7 +7,7 @@ cstack is a streamlined hard fork of Cursor's [pstack](https://github.com/cursor
 - **One workflow.** The `cstack` skill below replaces pstack's `poteto-mode` router and its playbooks. Each other skill's description names the workflow step it serves.
 - **Claude only.** Parallel and adversarial skills run Claude subagents with distinct briefs instead of a Fable / Opus / Gemini panel. No per-role model config.
 - **Native names.** Skills use Claude Code tools and paths (`Agent`, `TodoWrite`, `~/.claude/`, `.claude/skills/`), so pstack's Claude Code adapter goes.
-- **Lean on built-ins.** Where Claude Code ships the job (`/code-review`, `/simplify`, plan mode, skill-creator), cstack drops its copy.
+- **Defer to built-ins.** cstack is for Claude Code only. Where Claude Code ships the job, cstack drops its copy and never reuses the built-in's name: `/code-review`, `/security-review`, `/simplify`, `/batch`, `/run`, `/verify`, `/ship`, `/steward`, `/goal`, `/loop`, `/plan`, `/recap`, `/resume`.
 
 ## Skills
 
@@ -17,7 +17,7 @@ The core workflow. It takes a non-trivial engineering task from the user's ask t
 
 - **Source.** pstack's `poteto-mode`, its playbooks, and the stage order of its guide (understand, design, build, verify, ship).
 - **Invocation.** The user types `/cstack`, or the agent reaches for it from the description.
-- **Steps.** Understand, plan, build, verify, ship, report (decided). Task types (investigation, bug fix, refactor, feature, prototype, perf, unattended run), following a PR to merge, and pausing work to resume later are branches inside those steps, not separate playbooks.
+- **Steps.** Understand, plan, build, verify, ship, report (decided). Task types (investigation, bug fix, refactor, feature, prototype, perf, unattended run) and pausing work to resume later are branches inside those steps, not separate playbooks.
 - **Handoffs.** The skill names steps, not other skills. Claude Code already shows the agent every installed skill's description, so each new skill's description names the step it serves (for example "use when verifying a change"), and the workflow picks it up without an edit.
 - **Autonomy.** Proceeds on reversible work and pauses before irreversible steps. It never overrides the Conduct rules in `AGENTS.md`.
 
@@ -52,24 +52,24 @@ Each pstack piece, with its purpose and what cstack does with it. Verdicts: **ke
 | `how` | keep | understand | Explains how a subsystem works and where code belongs. | |
 | `why` | keep | understand | Explains why code is the way it is, from commits and PRs. | |
 | `teach` | drop | | Weaves `how` and `why` into one explanation. | A composition the user can ask for. _(guess)_ |
-| `recall` | rework | understand | Rebuilds recent context from chat history and the record. | Reads Claude Code transcripts; absorbs session pickup. |
+| `recall` | rework | understand | Rebuilds recent context from chat history and the record. | Reads Claude Code transcripts across sessions; absorbs session pickup. `/resume` reopens one session but doesn't rebuild a topic. _(guess)_ |
 | `architect` | keep | plan | Settles types, signatures and module shape before code. | |
 | `arena` | rework | build | Runs N attempts at one task, then grafts the best parts into one. | Claude subagents in worktrees. |
-| `swarm` | rework | build | Fans out N workers over slices and returns one report. | Claude subagents. |
+| `swarm` | drop | | Fans out N workers over slices and returns one report. | `/batch` and subagents. |
 | `tdd` | keep | build | Writes the failing test first when a cheap local test exists. | |
 | `show-me-your-work` | keep | build | Keeps a decision log for unattended work. | |
 | `blast-radius` | keep | verify | Finds what a change could break and proves the safety claim by running code. | |
-| `interrogate` | rework | verify | Adversaries try to break a change; only findings a run proves survive. | Claude subagents with distinct lenses; complements `/code-review`. |
+| `interrogate` | drop | | Adversaries try to break a change; only findings a run proves survive. | `/code-review` and `/security-review`. |
 | `benchmark-checklist` | keep | verify | Vets a measured number before it is reported or acted on. | |
-| `create-verification-skill` | rework | verify | Generates a project skill that drives the app like a user. | Writes to `.claude/skills/`. |
-| `maintain-verification-skill` | rework | verify | Brings that skill back in line with the app. | Same. |
+| `create-verification-skill` | drop | | Generates a project skill that drives the app like a user. | `/run-skill-generator`, `/run` and `/verify`. |
+| `maintain-verification-skill` | drop | | Brings that skill back in line with the app. | Same. |
 | `create-formal-verification-skill` | drop | | Generates a skill that formally verifies one property. | Niche. |
 | `maintain-formal-verification-skill` | drop | | Keeps formal verification in line with the code. | Niche. |
 | `statechart` | drop | | Checks a TLA+ or Lean proof and draws it as Mermaid. | Niche. |
-| `no-comments` | rework | ship | Strips comments before review. | Folds in the Comment Sicko agent. |
+| `no-comments` | rework | ship | Strips comments before review. | Folds in the Comment Sicko agent. `/simplify` doesn't target comments. _(guess)_ |
 | `technical-writing` | keep | ship | Standard for docs, PR descriptions and commit messages. | |
 | `unslop` | keep | report | Cuts AI tells from writing. | |
-| `ketchup` | keep | – | Catches the user up on this chat and lists what waits on them. | |
+| `ketchup` | keep | – | Catches the user up on this chat and lists what waits on them. | `/recap` gives one line without the open decisions. _(guess)_ |
 | `ketchup-video` | drop | | `ketchup` as a subtitled slide video. | |
 | `bro` | drop | | Restates the last message in plain words. | `unslop` covers it. _(guess)_ |
 | `reflect` | rework | – | Turns a finished task's lessons into skill edits. | Targets `.claude/skills/`. |
@@ -99,19 +99,19 @@ pstack ships 22 playbooks inside `poteto-mode`.
 | feature | rework | Builds behavior from a named data shape. | `cstack` build step. |
 | refactoring | rework | Behavior-preserving restructure. | `cstack` build step. |
 | prototype | rework | Settles a design fork cheaply by building it. | `cstack` plan step. |
-| autonomous run | rework | Drives a long task to done without stopping. | `cstack` Autonomy section. |
-| multi-phase plan | rework | Plans work across phases or stacked PRs. | `cstack` plan step. _(guess)_ |
-| opening a PR | rework | Opens a PR from small commits with a briefing body. | `cstack` ship step. |
+| autonomous run | drop | Drives a long task to done without stopping. | `/goal` and `/loop`. |
+| multi-phase plan | drop | Plans work across phases or stacked PRs. | `/plan`. |
+| opening a PR | drop | Opens a PR from small commits with a briefing body. | `/ship`. |
 | perf issue | rework | Improves a measured slowness against a baseline. | `cstack` build step. |
 | hillclimb | rework | Loops hypotheses to move one metric, one commit per win. | `cstack` build step. |
 | trace forensics | rework | Diagnoses a captured profile or trace. | `cstack` bug branch. |
-| babysit | rework | Drives a PR to merge-ready: conflicts, reviews, CI. | `cstack` ship step. |
-| shipping | rework | Verifies a green stack and lands it bottom-up. | `cstack` ship step. |
+| babysit | drop | Drives a PR to merge-ready: conflicts, reviews, CI. | `/steward`. |
+| shipping | drop | Verifies a green stack and lands it bottom-up. | `/ship`. |
 | session pickup | rework | Resumes a prior agent's work. | Into `recall`. |
 | pause safely | rework | Suspends work so it can resume. | `cstack` report step. |
 | visual parity | drop | Pixel-exact UI match. | Needs Cursor's `control-ui`. |
-| authoring a skill | drop | Writes a SKILL.md. | `AGENTS.md` and skill-creator. |
-| eval | drop | Blinded test of a skill or prompt change. | Skill-creator evals. _(guess)_ |
+| authoring a skill | drop | Writes a SKILL.md. | `AGENTS.md`. |
+| eval | drop | Blinded test of a skill or prompt change. | _(guess)_ |
 | autopilot-full | drop | Runs independent PRs to merged, one owner each. | _(guess)_ |
 | autopilot-stack | drop | Builds and verifies PRs for the user to land. | _(guess)_ |
 | worktree cleanup | drop | Prunes merged worktrees and simulators. | |
