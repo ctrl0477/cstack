@@ -8,7 +8,6 @@ cstack is a streamlined hard fork of Cursor's [pstack](https://github.com/cursor
 - **Claude only.** Parallel and adversarial skills run Claude subagents with distinct briefs instead of a Fable / Opus / Gemini panel. No per-role model config.
 - **Native names.** Skills use Claude Code tools and paths (`Agent`, `TodoWrite`, `~/.claude/`, `.claude/skills/`), so pstack's Claude Code adapter goes.
 - **Lean on built-ins.** Where Claude Code ships the job (`/code-review`, `/simplify`, plan mode, skill-creator), cstack drops its copy.
-- **Install by symlink** as in `README.md`, not as a plugin.
 
 ## Skills
 
@@ -127,7 +126,7 @@ pstack ships 22 playbooks inside `poteto-mode`.
 | Claude Code adapter (`docs/harness/`) | drop | Maps Cursor names to Claude Code. | Native names. |
 | Guide (`docs/guide/`) | drop | Walkthrough of a first task. | `README.md` covers it. |
 | benny automation | drop | Slack triage and bug-fix automations. | Cursor automations only. |
-| Plugin manifest and harness generator | drop | Packages pstack for Cursor and Claude Code. | Symlink install. |
+| Plugin manifest and harness generator | drop | Packages pstack for Cursor and Claude Code. | cstack packaging is still open. |
 | `cursor-team-kit` references (`deslop`, `control-cli`, `control-ui`) | drop | External skills pstack calls. | `/simplify` replaces `deslop`. |
 
 ### Open questions
