@@ -17,7 +17,6 @@ Every skill follows these.
 - **Like code.** Declare the purpose, then give steps in order.
 - **Composable.** One job, reusable across situations, with clean handoffs.
 - **Intuitive.** Write a description that says when to use the skill, so the agent reaches for it whenever it fits and the user can invoke it easily.
-- **Any project.** Respect what already exists; don't assume a fresh start.
 - **Guide.** Shape the workflow without disrupting it; leave the agent its judgment and the user the final say.
 - **Concise.** Include only what's needed. Skip what the agent already knows; name steps, not commands ("commit, push, release").
 - **DRY.** State each instruction once per skill, as an action ("Ask when intent is unclear").
