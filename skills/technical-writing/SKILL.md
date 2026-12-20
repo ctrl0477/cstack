@@ -1,6 +1,6 @@
 ---
 name: technical-writing
-description: Standard for technical writing (Diátaxis structure, Google developer style sentences, STE instruction rules, Global English syntax). Use in the ship step when writing or reviewing docs, READMEs, specs, pull request descriptions or commit messages.
+description: Standard for technical writing (Diátaxis structure, Google developer style sentences, STE instruction rules, Global English syntax). Use when writing or reviewing docs, READMEs or specs, and in the ship step for pull request descriptions and commit messages.
 ---
 
 # Technical writing
