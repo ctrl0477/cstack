@@ -4,9 +4,9 @@ cstack is a streamlined hard fork of Cursor's [pstack](https://github.com/cursor
 
 ## Decisions
 
-- **One workflow.** The `cstack` skill below replaces pstack's `poteto-mode` router and its playbooks. Each other skill's description names the workflow step it serves.
-- **Claude only.** Parallel and adversarial skills run Claude subagents with distinct briefs instead of a Fable / Opus / Gemini panel. No per-role model config.
-- **Native names.** Skills use Claude Code tools and paths (`Agent`, `TodoWrite`, `~/.claude/`, `.claude/skills/`), so pstack's Claude Code adapter goes.
+- **One workflow.** The `c-mode` skill below replaces pstack's `poteto-mode` router and its playbooks. Each other skill's description names the workflow step it serves.
+- **No subagents.** Skills run in the main session. cstack ships no named agents, spawns no subagents and sets no per-role models.
+- **Native names.** Skills use Claude Code tools and paths (`TodoWrite`, `~/.claude/`, `.claude/skills/`), so pstack's Claude Code adapter goes.
 - **Defer to built-ins.** cstack is for Claude Code only. Where Claude Code ships the job, cstack drops its copy and never reuses the built-in's name: `/code-review`, `/security-review`, `/simplify`, `/batch`, `/run`, `/verify`, `/ship`, `/steward`, `/goal`, `/loop`, `/plan`, `/recap`, `/resume`.
 
 ## Skills
@@ -35,17 +35,17 @@ Open questions (guesses until confirmed):
 
 ## pstack map
 
-Each pstack piece, with its purpose and what cstack does with it. Verdicts: **keep** (port with light edits), **rework** (same job, redesigned for Claude Code or merged), **drop**. Step is the `cstack` step a kept skill serves; – means the user invokes it outside the workflow. _(guess)_ marks a call made without your input.
+Each pstack piece, with its purpose and what cstack does with it. Verdicts: **keep** (port with light edits), **rework** (same job, redesigned for Claude Code or merged), **drop**. Step is the `c-mode` step a kept skill serves; – means the user invokes it outside the workflow. _(guess)_ marks a call made without your input.
 
 ### Skills
 
 | pstack | Verdict | Step | Purpose | Note |
 | --- | --- | --- | --- | --- |
-| `poteto-mode` | rework | | Router: picks a playbook, applies principles, routes to skills. | Becomes `cstack`. |
+| `poteto-mode` | rework | | Router: picks a playbook, applies principles, routes to skills. | Renamed `c-mode`. |
 | `poteto-help` | drop | | Helps pick a skill, playbook or principle. | Few skills and clear descriptions make it unneeded. |
 | `setup-pstack` | drop | | Writes a per-role model config. | Claude only. |
 | `automate-me` | drop | | Drafts a personal `-mode` router skill from transcripts. | _(guess)_ |
-| `figure-it-out` | drop | | Designs a playbook when none fits. | `cstack` has no playbooks to fall outside. _(guess)_ |
+| `figure-it-out` | drop | | Designs a playbook when none fits. | `c-mode` has no playbooks to fall outside. _(guess)_ |
 | `in-your-own-words` | keep | – | Plays back the user's goal and problem before work starts. | |
 | `sharpen` | keep | – | Rewrites a prompt to be deeper, not bigger. | |
 | `reframe` | keep | – | Gives the expert words for what the user is building and rewrites their description. | _(guess)_ |
@@ -54,8 +54,8 @@ Each pstack piece, with its purpose and what cstack does with it. Verdicts: **ke
 | `teach` | drop | | Weaves `how` and `why` into one explanation. | A composition the user can ask for. _(guess)_ |
 | `recall` | rework | understand | Rebuilds recent context from chat history and the record. | Reads Claude Code transcripts across sessions; absorbs session pickup. `/resume` reopens one session but doesn't rebuild a topic. _(guess)_ |
 | `architect` | keep | plan | Settles types, signatures and module shape before code. | |
-| `arena` | rework | build | Runs N attempts at one task, then grafts the best parts into one. | Claude subagents in worktrees. |
-| `swarm` | drop | | Fans out N workers over slices and returns one report. | `/batch` and subagents. |
+| `arena` | drop | | Runs N attempts at one task, then grafts the best parts into one. | Needs subagents. |
+| `swarm` | drop | | Fans out N workers over slices and returns one report. | `/batch`. |
 | `tdd` | keep | build | Writes the failing test first when a cheap local test exists. | |
 | `show-me-your-work` | keep | build | Keeps a decision log for unattended work. | |
 | `blast-radius` | keep | verify | Finds what a change could break and proves the safety claim by running code. | |
@@ -66,7 +66,7 @@ Each pstack piece, with its purpose and what cstack does with it. Verdicts: **ke
 | `create-formal-verification-skill` | drop | | Generates a skill that formally verifies one property. | Niche. |
 | `maintain-formal-verification-skill` | drop | | Keeps formal verification in line with the code. | Niche. |
 | `statechart` | drop | | Checks a TLA+ or Lean proof and draws it as Mermaid. | Niche. |
-| `no-comments` | rework | ship | Strips comments before review. | Folds in the Comment Sicko agent. `/simplify` doesn't target comments. _(guess)_ |
+| `no-comments` | rework | ship | Strips comments before review. | Runs Comment Sicko's review inline, without an agent. `/simplify` doesn't target comments. _(guess)_ |
 | `technical-writing` | keep | ship | Standard for docs, PR descriptions and commit messages. | |
 | `unslop` | keep | report | Cuts AI tells from writing. | |
 | `ketchup` | keep | – | Catches the user up on this chat and lists what waits on them. | `/recap` gives one line without the open decisions. _(guess)_ |
@@ -84,8 +84,9 @@ pstack ships 24 `principle-*` skills, one rule each, indexed by `poteto-mode`. T
 
 | pstack | Verdict | Purpose | Note |
 | --- | --- | --- | --- |
-| The other 23 | rework | One engineering rule each (deletion bias, root causes, prove it works, and so on). | Each rule is stated once, as an action, in the skill that applies it; no standalone principle skills. |
-| `never-block-on-the-human` | drop | Proceed on reversible work without asking. | `cstack`'s Autonomy section and the Aligned conduct rule cover it. |
+| The other 22 | rework | One engineering rule each (deletion bias, root causes, prove it works, and so on). | Each rule is stated once, as an action, in the skill that applies it; no standalone principle skills. |
+| `guard-the-context-window` | drop | Routes bulk work to subagents. | No subagents. |
+| `never-block-on-the-human` | drop | Proceed on reversible work without asking. | `c-mode`'s Autonomy section and the Aligned conduct rule cover it. |
 
 ### Playbooks
 
@@ -93,22 +94,22 @@ pstack ships 22 playbooks inside `poteto-mode`.
 
 | pstack | Verdict | Purpose | Note |
 | --- | --- | --- | --- |
-| investigation | rework | Answers a read-only question. | `cstack` understand step. |
-| bug fix | rework | Reproduces, root-causes and fixes a defect. | `cstack` build step. |
-| runtime forensics | rework | Diagnoses a live symptom from instrumentation. | `cstack` bug branch. _(guess)_ |
-| feature | rework | Builds behavior from a named data shape. | `cstack` build step. |
-| refactoring | rework | Behavior-preserving restructure. | `cstack` build step. |
-| prototype | rework | Settles a design fork cheaply by building it. | `cstack` plan step. |
+| investigation | rework | Answers a read-only question. | `c-mode` understand step. |
+| bug fix | rework | Reproduces, root-causes and fixes a defect. | `c-mode` build step. |
+| runtime forensics | rework | Diagnoses a live symptom from instrumentation. | `c-mode` bug branch. _(guess)_ |
+| feature | rework | Builds behavior from a named data shape. | `c-mode` build step. |
+| refactoring | rework | Behavior-preserving restructure. | `c-mode` build step. |
+| prototype | rework | Settles a design fork cheaply by building it. | `c-mode` plan step. |
 | autonomous run | drop | Drives a long task to done without stopping. | `/goal` and `/loop`. |
 | multi-phase plan | drop | Plans work across phases or stacked PRs. | `/plan`. |
 | opening a PR | drop | Opens a PR from small commits with a briefing body. | `/ship`. |
-| perf issue | rework | Improves a measured slowness against a baseline. | `cstack` build step. |
-| hillclimb | rework | Loops hypotheses to move one metric, one commit per win. | `cstack` build step. |
-| trace forensics | rework | Diagnoses a captured profile or trace. | `cstack` bug branch. |
+| perf issue | rework | Improves a measured slowness against a baseline. | `c-mode` build step. |
+| hillclimb | rework | Loops hypotheses to move one metric, one commit per win. | `c-mode` build step. |
+| trace forensics | rework | Diagnoses a captured profile or trace. | `c-mode` bug branch. |
 | babysit | drop | Drives a PR to merge-ready: conflicts, reviews, CI. | `/steward`. |
 | shipping | drop | Verifies a green stack and lands it bottom-up. | `/ship`. |
 | session pickup | rework | Resumes a prior agent's work. | Into `recall`. |
-| pause safely | rework | Suspends work so it can resume. | `cstack` report step. |
+| pause safely | rework | Suspends work so it can resume. | `c-mode` report step. |
 | visual parity | drop | Pixel-exact UI match. | Needs Cursor's `control-ui`. |
 | authoring a skill | drop | Writes a SKILL.md. | `AGENTS.md`. |
 | eval | drop | Blinded test of a skill or prompt change. | _(guess)_ |
@@ -120,8 +121,8 @@ pstack ships 22 playbooks inside `poteto-mode`.
 
 | pstack | Verdict | Purpose | Note |
 | --- | --- | --- | --- |
-| `poteto-agent` agent | drop | Delegate that reads `poteto-mode` first. | See the `cstack` entry. |
-| `comment-sicko` agent | rework | Read-only comment reviewer. | Into `no-comments`. |
+| `poteto-agent` agent | drop | Delegate that reads `poteto-mode` first. | No subagents. |
+| `comment-sicko` agent | drop | Read-only comment reviewer. | No subagents; its rules move into `no-comments`. |
 | Claude Code adapter (`docs/harness/`) | drop | Maps Cursor names to Claude Code. | Native names. |
 | Guide (`docs/guide/`) | drop | Walkthrough of a first task. | `README.md` covers it. |
 | benny automation | drop | Slack triage and bug-fix automations. | Cursor automations only. |
